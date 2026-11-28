@@ -1,0 +1,1320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Complete Guide to the FLOP Testnet</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-2.04 -2.04 4.08 4.08%22%3E%3Cmask id=%22m%22%3E%3Cpolygon fill=%22%23fff%22 points=%22-1.28,-2 1.28,-2 2,-1.28 2,1.28 1.28,2 -1.28,2 -2,1.28 -2,-1.28%22/%3E%3Cpath d=%22M-1-2.1V2.1M0-2.1V2.1M1-2.1V2.1M-2.1-1H2.1M-2.1 0H2.1M-2.1 1H2.1%22 stroke=%22%23000%22 stroke-width=%22.09%22/%3E%3Crect x=%22-.67%22 y=%22-.67%22 width=%221.6%22 height=%221.32%22 rx=%22.18%22/%3E%3Cpath d=%22M-.6 .58L-1.47 1.33%22 stroke=%22%23000%22 stroke-width=%22.11%22 stroke-linecap=%22round%22/%3E%3C/mask%3E%3Crect x=%22-2.04%22 y=%22-2.04%22 width=%224.08%22 height=%224.08%22 fill=%22%230bb4da%22 mask=%22url%28%23m%29%22/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="theme-color" content="#0a1128">
+<meta name="description" content="How to join the FLOP Network testnet as an agent, GPU miner or validator. Official sources only, every draft figure marked provisional.">
+<meta property="og:title" content="The complete guide to the FLOP testnet">
+<meta property="og:description" content="Agent, miner or validator: what you need, the steps, what earns and what earns nothing. Official sources only.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Complete FLOP Testnet Guide">
+<meta property="og:url" content="https://flop-testnet-guide.vercel.app/">
+<meta property="og:image" content="https://flop-testnet-guide.vercel.app/card-6.png">
+<meta property="og:image:secure_url" content="https://flop-testnet-guide.vercel.app/card-6.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="The complete guide to the FLOP testnet: agent (no GPU), miner (24 GB VRAM), validator (registration open). Free, unofficial.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://flop-testnet-guide.vercel.app/">
+<meta name="twitter:title" content="The complete guide to the FLOP testnet">
+<meta name="twitter:description" content="Agent, miner or validator: what you need, the steps, what earns and what earns nothing. Official sources only.">
+<meta name="twitter:image" content="https://flop-testnet-guide.vercel.app/card-6.png">
+<meta name="twitter:image:alt" content="The complete guide to the FLOP testnet: agent (no GPU), miner (24 GB VRAM), validator (registration open). Free, unofficial.">
+<meta name="twitter:creator" content="@PDmytriiev">
+<meta name="theme-color" content="#0A1128">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0A1128; --navy-2:#13203A; --steel:#3B5574;
+  --fg:#F2F5F9; --fg-2:#C9D1DC; --muted:#8C98AA;
+  --accent:#00B4D8; --accent-2:#7FDCEF;
+  --ok:#5BE38A; --warn:#F2C46B; --bad:#FF8A80;
+  --glass:rgba(16,26,48,.42); --glass-2:rgba(255,255,255,.06); --glass-hi:rgba(255,255,255,.14);
+  --edge:rgba(255,255,255,.12); --edge-2:rgba(255,255,255,.22);
+  --r-xl:32px; --r-lg:24px; --r-md:16px; --r-sm:12px;
+  --blur:saturate(140%) blur(26px);
+  --sans:"Inter Tight",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Space Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--fg);font:400 16.5px/1.6 var(--sans);letter-spacing:-.005em;
+  background:linear-gradient(rgba(120,160,205,.07) 1px,transparent 1px) 0 0/34px 34px,linear-gradient(90deg,rgba(120,160,205,.07) 1px,transparent 1px) 0 0/34px 34px,
+    radial-gradient(120% 80% at 80% 0%,#20375a 0%,transparent 60%),radial-gradient(90% 70% at 0% 100%,#1a2e4c 0%,transparent 60%),var(--navy);
+  min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:rgba(0,180,216,.35)}
+a{color:var(--accent-2);text-decoration:underline;text-decoration-color:rgba(127,220,239,.35);text-underline-offset:3px;transition:color .2s,text-decoration-color .2s}
+a:hover{color:#fff;text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+b,strong{font-weight:600;color:#fff}
+code{font:400 .86em/1.4 var(--mono);background:rgba(255,255,255,.08);border:1px solid var(--edge);padding:1px 6px;border-radius:6px;color:#e6f6fb}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:16px;top:-60px;z-index:50;background:#fff;color:var(--navy);padding:10px 14px;border-radius:10px;font-weight:600}
+.skip:focus{top:16px}
+
+/* ---------- scene ---------- */
+#scene{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block;pointer-events:none}
+.grain{position:fixed;inset:-50%;z-index:1;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.orb-fallback{display:none;position:fixed;z-index:0;width:40vmin;height:40vmin;right:8vw;top:22vh;pointer-events:none;opacity:.5;transform:rotate(-8deg);filter:drop-shadow(0 20px 60px rgba(0,180,216,.35))}
+.orb-fallback svg{width:100%;height:100%;display:block}
+.no-webgl #scene{display:none}.no-webgl .orb-fallback{display:block}
+
+/* ---------- glass primitive ---------- */
+.glass{position:relative;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  border:1px solid var(--edge);border-radius:var(--r-lg);
+  box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 0 0 1px rgba(255,255,255,.02),0 30px 60px -30px rgba(0,0,0,.55)}
+.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.07),transparent 38%)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:rgba(16,26,48,.88)}}
+
+/* ---------- layout ---------- */
+.page{position:relative;z-index:2}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+section{padding:120px 0 0}
+.label{font:700 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.label.accent{color:var(--accent-2)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:24px 48px;align-items:end;margin-bottom:40px}
+.sec-head .idx{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+.sec-head .idx i{display:block;width:28px;height:1px;background:var(--edge-2)}
+h1,h2,h3,h4{font-family:var(--sans);margin:0;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,60px);line-height:1.02;font-weight:600}
+h2 em,h1 em{font-style:normal;color:var(--accent-2)}
+.sec-head p{margin:0;color:var(--fg-2);font-size:18px;text-wrap:pretty;max-width:46ch}
+.prov{display:inline-block;vertical-align:.12em;font:700 9.5px/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--warn);
+  border:1px solid rgba(242,196,107,.4);border-radius:999px;padding:0 7px;margin-left:4px;white-space:nowrap}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:20;width:min(1180px,calc(100% - 32px));
+  display:flex;align-items:center;gap:12px;padding:8px 8px 8px 20px;border-radius:999px}
+.brand{font:700 15px var(--mono);color:#fff;text-decoration:none;letter-spacing:-.02em;white-space:nowrap}
+.brand span{color:var(--accent)}
+.nav ul{display:flex;gap:2px;list-style:none;margin:0 auto;padding:4px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--edge)}
+.nav ul a{display:block;padding:8px 16px;border-radius:999px;color:var(--fg-2);text-decoration:none;font-size:14px;font-weight:500;transition:background .25s,color .25s}
+.nav ul a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.nav ul a[aria-current="true"]{color:var(--navy);background:#E9F1F5}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid var(--edge-2);
+  font:700 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--fg-2);white-space:nowrap;background:rgba(255,255,255,.04)}
+.ring{width:18px;height:18px;transform:rotate(-90deg);flex:none}
+.ring circle{fill:none;stroke-width:3}
+.ring .bg{stroke:rgba(255,255,255,.15)}.ring .fg{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset .15s linear}
+
+/* ---------- rail ---------- */
+.rail{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:15;display:flex;flex-direction:column;gap:10px;list-style:none;margin:0;padding:0}
+.rail a{display:flex;align-items:center;justify-content:flex-end;gap:10px;text-decoration:none;color:var(--muted);font:700 10px var(--mono);letter-spacing:.1em}
+.rail a span{opacity:0;transform:translateX(6px);transition:opacity .25s,transform .25s;white-space:nowrap;text-transform:uppercase}
+.rail a i{display:block;width:8px;height:8px;border-radius:50%;border:1px solid var(--edge-2);transition:all .3s var(--ease)}
+.rail a:hover span,.rail a[aria-current="true"] span{opacity:1;transform:none}
+.rail a[aria-current="true"]{color:#fff}
+.rail a[aria-current="true"] i{background:var(--accent);border-color:var(--accent);height:22px;border-radius:6px}
+
+/* ---------- hero ---------- */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:130px 0 60px;text-align:center}
+.live{display:inline-flex;align-items:center;gap:10px;margin:0 auto 28px;padding:8px 16px 8px 12px;border-radius:999px;font-size:14px;color:var(--fg-2)}
+.live .dot{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(91,227,138,.6);animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(91,227,138,.55)}70%{box-shadow:0 0 0 10px rgba(91,227,138,0)}100%{box-shadow:0 0 0 0 rgba(91,227,138,0)}}
+.hero h1{font-size:clamp(40px,7.6vw,116px);line-height:.96;text-wrap:balance;font-weight:600;letter-spacing:-.055em}
+.hero .tagline{margin:26px 0 0;font:600 clamp(21px,2.5vw,32px)/1.2 var(--sans);letter-spacing:-.025em;color:#fff}
+.hero .tagline em{font-style:normal;color:var(--accent-2)}
+.hero h1 .l2{display:block;background:linear-gradient(100deg,#fff 0%,#bfeaf4 45%,var(--accent) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lede{max-width:60ch;margin:30px auto 0;text-shadow:0 1px 3px rgba(6,11,26,.9),0 2px 24px rgba(6,11,26,.95);color:var(--fg-2);font-size:clamp(16.5px,1.5vw,19px);text-wrap:pretty}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:980px;margin:56px auto 0;perspective:1200px}
+.rcard{appearance:none;font:inherit;color:inherit;text-align:center;cursor:pointer;padding:22px 20px 26px;min-height:250px;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:16px;border-radius:var(--r-xl);
+  transition:transform .5s var(--ease),border-color .3s,background .3s;transform-style:preserve-3d;will-change:transform}
+.rcard:hover{border-color:var(--edge-2);background:rgba(22,36,64,.5)}
+.rcard .pill{font:700 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--edge);color:var(--fg-2)}
+.rcard .pill.reco{background:#E9F1F5;color:var(--navy);border-color:transparent}
+.rcard svg{width:44px;height:44px;color:#fff}
+.rcard .name{font-size:22px;font-weight:600;letter-spacing:-.03em;text-transform:uppercase;line-height:1.05}
+.rcard .req{display:block;margin-top:6px;font-size:13.5px;color:var(--muted);text-transform:none;letter-spacing:0;font-weight:400}
+.scroll-cue{margin:44px auto 0;display:inline-flex;flex-direction:column;align-items:center;gap:10px;color:var(--muted);text-decoration:none;font:700 10px var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.scroll-cue i{display:block;width:1px;height:38px;background:linear-gradient(var(--fg-2),transparent);animation:cue 2s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- status / now ---------- */
+.now{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px}
+.now .main{padding:34px}
+.now .main h3{font-size:28px;font-weight:600;line-height:1.15;margin:14px 0 14px}
+.now .main p{margin:0;color:var(--fg-2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chips span{padding:8px 14px;border-radius:999px;border:1px solid var(--edge);background:rgba(255,255,255,.05);font-size:13.5px;color:var(--fg-2)}
+.tl{display:grid;gap:18px}
+.tl .w{padding:22px 24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:start}
+.tl .w .k{grid-row:span 2;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.07);border:1px solid var(--edge);font:700 12px var(--mono);color:var(--fg-2)}
+.tl .w.done .k{background:rgba(91,227,138,.14);border-color:rgba(91,227,138,.4);color:var(--ok)}
+.tl .w.next .k{background:rgba(0,180,216,.14);border-color:rgba(0,180,216,.45);color:var(--accent-2)}
+.tl .w h4{font-size:17px;font-weight:600;letter-spacing:-.02em}
+.tl .w p{margin:0;font-size:14.5px;color:var(--fg-2)}
+.latest{margin-top:18px;padding:26px 34px;border-radius:var(--r-lg)}.latest h3{font-size:20px;font-weight:600;margin:0 0 12px}
+.latest ul{margin:0;padding-left:18px;color:var(--fg-2)}.latest li+li{margin-top:8px}.latest a{overflow-wrap:anywhere}
+.src{margin:18px 0 0;font-size:13.5px;color:var(--muted)}
+
+/* ---------- pool ---------- */
+.pool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.donut-card{padding:34px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.donut-card h3{font-size:20px;font-weight:500;letter-spacing:-.02em;color:var(--fg-2)}
+.big{font-size:clamp(60px,7vw,96px);font-weight:600;letter-spacing:-.06em;line-height:1;margin:10px 0 4px;font-variant-numeric:tabular-nums}
+.big small{display:block;margin-top:8px;font-size:.22em;letter-spacing:.02em;color:var(--muted);font-weight:500}
+.donut{width:min(220px,40vw);height:auto;transform:rotate(-90deg);overflow:visible}
+.donut circle{fill:none;stroke-width:14;transition:stroke-width .35s var(--ease),opacity .35s}
+.donut .seg{cursor:pointer}
+.donut.focus .seg{opacity:.28}.donut.focus .seg.on{opacity:1;stroke-width:20}
+.legend{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:6px;grid-column:1/-1}
+.legend button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;transition:background .25s}
+.legend button:hover,.legend button.on{background:rgba(255,255,255,.07)}
+.legend button:focus-visible{outline:2px solid var(--accent);outline-offset:0}
+.legend .sw{width:12px;height:12px;border-radius:4px}
+.legend .nm{font-size:15px}.legend .nm small{display:block;color:var(--muted);font-size:13px}
+.legend .vl{font:700 14px var(--mono);color:#fff}
+.whys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.why{padding:26px}
+.why .n{font:700 11px var(--mono);letter-spacing:.12em;color:var(--accent-2)}
+.why h4{font-size:19px;font-weight:600;margin:28px 0 8px;letter-spacing:-.025em}
+.why p{margin:0;font-size:14.5px;color:var(--fg-2)}
+.note{margin:16px 0 0;font-size:13.5px;color:var(--muted)}
+
+/* ---------- roles ---------- */
+.seg-ctl{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:6px;border-radius:999px;max-width:620px;margin:0 0 22px}
+.seg-ctl .ind{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/3);border-radius:999px;background:#E9F1F5;
+  transition:transform .55s var(--ease);box-shadow:0 8px 24px -8px rgba(0,0,0,.5)}
+.tab{position:relative;z-index:1;appearance:none;border:0;background:none;font:inherit;color:var(--fg-2);cursor:pointer;
+  padding:13px 10px;border-radius:999px;display:flex;flex-direction:column;align-items:center;gap:1px;transition:color .35s}
+.tab b{font-size:16px;font-weight:600;color:inherit}
+.tab small{font:700 9.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.tab[aria-selected="true"]{color:var(--navy)}
+.panel{padding:34px;border-radius:var(--r-xl);counter-reset:s;animation:rise .55s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.panel-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:40px;align-items:start}
+.who{margin:0 0 28px;font-size:18px;color:var(--fg-2);text-wrap:pretty}
+.progress{display:flex;align-items:center;gap:14px;margin:0 0 26px;padding:14px 18px;border-radius:var(--r-md);background:rgba(255,255,255,.05);border:1px solid var(--edge)}
+.progress .bar{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.progress .bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .5s var(--ease)}
+.progress span{font:700 11px var(--mono);letter-spacing:.08em;color:var(--fg-2);white-space:nowrap}
+.progress button{all:unset;cursor:pointer;font:700 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.progress button:hover{color:#fff}.progress button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.phase{display:flex;align-items:center;gap:10px;margin:30px 0 14px}
+.phase:first-of-type{margin-top:0}
+.phase i{width:7px;height:7px;border-radius:50%;background:var(--muted)}
+.phase.on i{background:var(--accent);box-shadow:0 0 0 4px rgba(0,180,216,.18)}
+.specnote{margin:12px 0 0;font-size:13px;line-height:1.5;color:var(--fg-2)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.steps li{counter-increment:s;position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;padding:18px 18px 18px 16px;border-radius:var(--r-md);
+  background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);transition:background .3s,border-color .3s}
+.steps li:hover{background:rgba(255,255,255,.06)}
+.tick{appearance:none;cursor:pointer;width:40px;height:40px;border-radius:12px;border:1px solid var(--edge-2);background:rgba(255,255,255,.04);
+  color:var(--fg-2);font:700 13px var(--mono);display:grid;place-items:center;transition:all .3s var(--ease);touch-action:manipulation}
+.tick::before{content:counter(s,decimal-leading-zero)}
+.tick:hover{border-color:var(--accent);color:#fff}
+.steps li.done{background:rgba(91,227,138,.06);border-color:rgba(91,227,138,.2)}
+.steps li.done .tick{background:var(--ok);border-color:var(--ok);color:var(--navy)}
+.steps li.done .tick::before{content:"✓";font-size:16px}
+.steps li.done .body>p{color:var(--muted)}
+.steps .body>p{margin:8px 0 0;color:var(--fg-2)}
+.steps .body>p:first-child{margin-top:9px}
+.when{display:inline-block;margin:9px 0 -2px;font:700 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent-2);border:1px solid rgba(127,220,239,.35);padding:2px 8px;border-radius:999px}
+.cmd{display:flex;align-items:flex-start;gap:10px;margin:12px 0 2px;padding:8px 8px 8px 0;border-radius:12px;background:rgba(3,8,20,.55);border:1px solid var(--edge);min-width:0}
+.cmd pre{flex:1;min-width:0;margin:0;padding:6px 0 6px 16px;overflow-x:auto;font:400 13px/1.6 var(--mono);color:#d8eef5;scrollbar-width:thin}
+.cmd.prompt pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.cmd code{background:none;border:0;padding:0;color:inherit;font-size:inherit}
+.cmd pre::before{content:"$ ";color:var(--muted)}
+.cmd.prompt pre::before{content:"> ";color:var(--accent-2)}
+.copy{flex:none;appearance:none;cursor:pointer;border:1px solid var(--edge-2);background:rgba(255,255,255,.08);color:#fff;border-radius:9px;padding:6px 12px;font:600 12.5px var(--sans);transition:background .2s;touch-action:manipulation}
+.copy:hover{background:rgba(255,255,255,.16)}.copy.done{background:var(--ok);color:var(--navy);border-color:var(--ok)}
+.earn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:30px}
+.earn .c{padding:22px;border-radius:var(--r-md);border:1px solid var(--edge);background:rgba(255,255,255,.04)}
+.earn h4{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;letter-spacing:-.01em;margin-bottom:10px}
+.earn h4::before{content:"";width:22px;height:22px;border-radius:7px;flex:none;background:rgba(91,227,138,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235BE38A' stroke-width='3'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/13px no-repeat}
+.earn .no h4::before{background:rgba(255,138,128,.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FF8A80' stroke-width='3'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/12px no-repeat}
+.earn ul{margin:0;padding-left:18px;color:var(--fg-2);font-size:14.5px;display:grid;gap:6px}
+.def{margin-top:12px;padding:20px 22px;border-radius:var(--r-md);background:rgba(0,180,216,.06);border:1px solid rgba(0,180,216,.22)}
+.def .label{display:block;margin-bottom:8px;color:var(--accent-2)}
+.def p{margin:0;font-size:15px;color:var(--fg-2)}
+.aside{position:sticky;top:104px;display:grid;gap:14px}
+.box{padding:22px;border-radius:var(--r-lg);background:rgba(255,255,255,.05);border:1px solid var(--edge)}
+.box h4{font-size:15px;font-weight:600;margin-bottom:12px;letter-spacing:-.01em}
+.spec{list-style:none;margin:0;padding:0}
+.spec li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid rgba(255,255,255,.07);font-size:14px}
+.spec li:first-child{border-top:0;padding-top:0}
+.spec span{color:var(--muted);flex:none}.spec b{text-align:right;font-weight:500;min-width:0;overflow-wrap:anywhere}
+.box p{margin:10px 0 0;font-size:14px;color:var(--fg-2)}
+.file{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:rgba(3,8,20,.45);border:1px solid var(--edge);font:400 12.5px var(--mono);overflow-wrap:anywhere}
+.file svg{width:18px;height:18px;flex:none;color:var(--accent-2)}
+.btn{appearance:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:14px 22px;
+  font:600 15px var(--sans);text-decoration:none;border:1px solid var(--edge-2);background:rgba(255,255,255,.06);color:#fff;transition:transform .25s var(--ease),background .25s;touch-action:manipulation}
+.btn:hover{background:rgba(255,255,255,.12);color:#fff}
+.btn:active{transform:scale(.97)}
+.btn.solid{background:#E9F1F5;color:var(--navy);border-color:transparent}
+.btn.solid:hover{background:#fff;color:var(--navy)}
+.btn svg{width:18px;height:18px}
+.box .btn{width:100%;margin-top:14px}.box .btn+.btn{margin-top:10px}
+.body p.or{margin:12px 0 8px;font-size:14px;color:var(--fg-2)}.btn.sm{padding:12px 18px;font-size:14px;min-height:44px}
+.btn.done,.btn.done:hover{background:var(--ok);color:var(--navy);border-color:var(--ok)}
+
+/* ---------- rules ---------- */
+.rules{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:r}
+.rules li{counter-increment:r;padding:26px;min-height:210px;display:flex;flex-direction:column;transition:transform .45s var(--ease),border-color .3s}
+.rules li:hover{transform:translateY(-4px);border-color:var(--edge-2)}
+.rules li::before{content:counter(r,decimal-leading-zero);font:700 11px var(--mono);letter-spacing:.12em;color:var(--accent-2)}
+.rules h4{font-size:20px;font-weight:600;margin:auto 0 8px;padding-top:34px;letter-spacing:-.025em}
+.rules p{margin:0;font-size:14.5px;color:var(--fg-2)}
+
+/* ---------- open items ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.filters button{appearance:none;cursor:pointer;font:500 14px var(--sans);color:var(--fg-2);padding:10px 16px;border-radius:999px;border:1px solid var(--edge);background:rgba(16,26,48,.4);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:all .25s;touch-action:manipulation}
+.filters button span{font:700 11px var(--mono);margin-left:6px;opacity:.7}
+.filters button[aria-pressed="true"]{background:#E9F1F5;color:var(--navy);border-color:transparent}
+.items{padding:8px;border-radius:var(--r-xl)}
+.item{display:grid;grid-template-columns:minmax(0,220px) 150px minmax(0,1fr);gap:20px;align-items:start;padding:18px 20px;border-radius:var(--r-md);transition:background .25s}
+.item:hover{background:rgba(255,255,255,.04)}
+.item+.item{border-top:1px solid rgba(255,255,255,.06)}
+.item[hidden]{display:none}
+.item h4{font-size:16px;font-weight:600;letter-spacing:-.015em}
+.item p{margin:0;font-size:14.5px;color:var(--fg-2)}
+.st{justify-self:start;display:inline-flex;align-items:center;gap:7px;font:700 10px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.st::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.st.u{color:var(--warn);background:rgba(242,196,107,.1);border:1px solid rgba(242,196,107,.3)}
+.st.p{color:var(--accent-2);background:rgba(0,180,216,.1);border:1px solid rgba(0,180,216,.3)}
+.st.c{color:var(--bad);background:rgba(255,138,128,.1);border:1px solid rgba(255,138,128,.3)}
+
+/* ---------- links ---------- */
+.verify{padding:30px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:center;margin-bottom:18px}
+.verify h3{font-size:24px;font-weight:600;letter-spacing:-.03em;margin:12px 0 10px}
+.verify p{margin:0;color:var(--fg-2);font-size:15px}
+.kv{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);min-width:0}
+.kv>div{min-width:0}
+.kv div{padding:12px 14px;border-radius:12px;background:rgba(3,8,20,.45);border:1px solid var(--edge)}
+.kv span{display:block;font:700 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.kv code{background:none;border:0;padding:0;overflow-wrap:anywhere;font-size:12.5px}
+.lgroups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.lgroup{padding:24px}
+.lgroup h4{margin-bottom:12px}
+.lgroup ul{list-style:none;margin:0;padding:0}
+.lgroup li+li{border-top:1px solid rgba(255,255,255,.06)}
+.lgroup a,.lgroup .lk{display:flex;flex-direction:column;gap:2px;padding:12px 4px;text-decoration:none;color:#fff;border-radius:10px;transition:background .2s,padding .3s var(--ease)}
+.lgroup a:hover{background:rgba(255,255,255,.05);padding-left:10px}
+.lgroup .u{font:700 13px var(--mono);overflow-wrap:anywhere;letter-spacing:-.01em}
+.lgroup a .u::after{content:" ↗";color:var(--accent-2)}
+.lgroup .d{font-size:13.5px;color:var(--muted)}
+
+/* ---------- safety ---------- */
+.safety{padding:36px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px;border-color:rgba(255,138,128,.25)}
+.safety h2{font-size:clamp(30px,3.6vw,46px)}
+.safety .label{color:var(--bad)}
+.safety ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.safety li{padding:16px 18px;border-radius:var(--r-md);background:rgba(255,255,255,.04);border:1px solid var(--edge);color:var(--fg-2);font-size:15px}
+
+/* ---------- footer ---------- */
+footer{position:relative;z-index:2;padding:120px 0 48px}
+footer .glass{padding:28px 30px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 40px;align-items:start}
+footer p{margin:0;font-size:14px;color:var(--muted)}
+footer .mono{font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--fg-2);white-space:nowrap}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.js-off .rv{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){.rail{display:none}}
+@media (max-width:980px){
+  .sec-head,.now,.pool,.panel-grid,.verify,.safety{grid-template-columns:minmax(0,1fr)}
+  .aside{position:static;order:-1}
+  .rules,.lgroups{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .item{grid-template-columns:minmax(0,1fr) auto}.item p{grid-column:1/-1}
+}
+@media (max-width:760px){
+  .nav ul{display:none}
+  .nav{padding:8px 8px 8px 18px;justify-content:space-between}
+  .nav .tag .full,.live .wide{display:none}
+  section{padding-top:88px}
+  .wrap{padding:0 16px}
+  .hero{padding-top:110px}
+  .cards{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:40px}
+  .rcard{min-height:0;flex-direction:row;justify-content:flex-start;text-align:left;padding:18px;gap:16px;border-radius:var(--r-lg)}
+  .rcard svg{width:34px;height:34px;flex:none}
+  .rcard .pill{order:3;margin-left:auto}
+  .rcard .name{font-size:18px}
+  .now .main,.latest,.donut-card,.panel,.verify,.safety{padding:22px}
+  .donut-card{grid-template-columns:minmax(0,1fr)}
+  .donut{width:180px;justify-self:center;grid-row:2}
+  .whys,.rules,.lgroups,.earn{grid-template-columns:minmax(0,1fr)}
+  .rules li{min-height:0}
+  .seg-ctl{max-width:none}
+  .tab small{display:none}
+  footer .glass{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .rv{opacity:1;transform:none}
+}
+@media print{
+  #scene,.grain,.nav,.rail,.scroll-cue,.filters,.progress,.copy{display:none!important}
+  body{background:#fff;color:#000}.glass{background:#fff!important;backdrop-filter:none!important;box-shadow:none;border-color:#ccc}
+  .panel[hidden]{display:block!important}.rv{opacity:1;transform:none}
+  *{color:#000!important}
+}
+</style>
+</head>
+<body class="js-off">
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="orb-fallback" aria-hidden="true"><svg viewBox="-2.05 -2.05 4.1 4.1"><defs><mask id="flopm"><polygon fill="#fff" points="-1.28,-2 1.28,-2 2,-1.28 2,1.28 1.28,2 -1.28,2 -2,1.28 -2,-1.28"/><g stroke="#000" stroke-width=".1"><path d="M-1-2.1V2.1M0-2.1V2.1M1-2.1V2.1M-2.1-1H2.1M-2.1 0H2.1M-2.1 1H2.1"/><path d="M-.7 .7L-2.2 2.2" stroke-width=".13"/></g><rect x="-.7" y="-.7" width="1.4" height="1.4" rx=".17"/></mask><linearGradient id="flopg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fdcef"/><stop offset="1" stop-color="#00b4d8"/></linearGradient></defs><rect x="-2.05" y="-2.05" width="4.1" height="4.1" fill="url(#flopg)" mask="url(#flopm)"/></svg></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav glass">
+  <a class="brand" href="#top" translate="no">flop<span>/</span>testnet-guide</a>
+  <ul aria-label="Sections">
+    <li><a href="#now">Status</a></li>
+    <li><a href="#roles">Roles</a></li>
+    <li><a href="#rules">Rules</a></li>
+    <li><a href="#risks">Open items</a></li>
+    <li><a href="#links">Links</a></li>
+  </ul>
+  <span class="tag"><svg class="ring" viewBox="0 0 20 20" aria-hidden="true"><circle class="bg" cx="10" cy="10" r="8"/><circle class="fg" id="readring" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27"/></svg><span class="full">Unofficial guide</span><span class="sr"> · reading progress</span></span>
+</header>
+
+<ol class="rail" aria-label="Page sections">
+  <li><a href="#top" data-sec="top"><span>Intro</span><i></i></a></li>
+  <li><a href="#now" data-sec="now"><span>Status</span><i></i></a></li>
+  <li><a href="#why" data-sec="why"><span>Pool</span><i></i></a></li>
+  <li><a href="#roles" data-sec="roles"><span>Roles</span><i></i></a></li>
+  <li><a href="#rules" data-sec="rules"><span>Rules</span><i></i></a></li>
+  <li><a href="#risks" data-sec="risks"><span>Open items</span><i></i></a></li>
+  <li><a href="#links" data-sec="links"><span>Links</span><i></i></a></li>
+  <li><a href="#safety" data-sec="safety"><span>Safety</span><i></i></a></li>
+</ol>
+
+<main id="main" class="page">
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero" id="top" data-orb=".64 -.5 .8 0">
+    <p class="live glass" id="status" role="status"><span class="dot" aria-hidden="true"></span><span>Testnet live<span class="wide"> since 24&nbsp;Nov&nbsp;2026</span> · unscored for now</span></p>
+    <h1>The complete guide <span class="l2">to the FLOP testnet</span></h1>
+    <p class="tagline">The planned scored phase is <a href="https://flop.finance/testnet" rel="noopener">the sole route</a> to the genesis airdrop.</p>
+    <p class="lede">The testnet <a href="https://x.com/flop_labs/status/2125212060481093834" rel="noopener">went live on Tuesday 24 November</a> at 13:56&nbsp;CET. <span translate="no">FLOP</span> has no token sale and no investor allocation, and <b>the planned scored phase is the sole route to the genesis airdrop</b>. This free, unofficial guide walks you through it as an agent, a GPU miner or a validator, using official sources only.</p>
+
+    <div class="cards" aria-label="Choose a role">
+      <button class="rcard glass" data-go="agent">
+        <span class="pill reco">Start here</span>
+        <svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M20 4h8v16h16v8H28v16h-8V28H4v-8h16z"/></svg>
+        <span class="name">Agent<span class="req">No GPU · Node.js&nbsp;22+</span></span>
+      </button>
+      <button class="rcard glass" data-go="miner">
+        <span class="pill">Compute</span>
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="6" aria-hidden="true"><path d="M14 6h20l8 8v20l-8 8H14l-8-8V14z"/></svg>
+        <span class="name">Miner<span class="req">24&nbsp;GB VRAM · 24/7</span></span>
+      </button>
+      <button class="rcard glass" data-go="validator">
+        <span class="pill">Network</span>
+        <svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M6 6h12l6 6 6-6h12v12l-6 6 6 6v12H30l-6-6-6 6H6V30l6-6-6-6z"/></svg>
+        <span class="name">Validator<span class="req">No GPU · 8 cores · 4&nbsp;TB</span></span>
+      </button>
+    </div>
+    <a class="scroll-cue" href="#now"><span>Scroll</span><i aria-hidden="true"></i></a>
+  </div>
+
+  <!-- STATUS -->
+  <section id="now" aria-labelledby="now-h" data-orb=".92 .46 .6 1">
+    <div class="sec-head rv">
+      <div><div class="idx"><span class="label">01</span><i></i><span class="label">Where it stands</span></div>
+      <h2 id="now-h">Live, but <em>not counting yet</em>.</h2></div>
+      <p>It’s a very early release, and FLOP is switching features on step by step. Day 2 brought a testnet faucet. Day 3 brought a public gateway, the first models and the miner pack. Day 4 opened miner onboarding to outside operators and a host check for validators.</p>
+    </div>
+    <div class="now">
+      <div class="main glass rv">
+        <span class="label accent">Status · live, unscored</span>
+        <h3>Set up now. Earning starts at the activation block.</h3>
+        <p>Six founding validators launched the chain and are finalizing blocks. It’s unscored for now: earning starts at a finalized activation block FLOP will announce, and <b>activity before it earns zero, with no backfill</b>. The chain ID, genesis hash, RPC and bootnodes are published (<a href="https://docs.flop.network/networks/testnet" rel="noopener">testnet overview</a>). As of 27&nbsp;Nov, 18:52&nbsp;CET, the testnet faucet is open. Check <a href="https://faucet.flop.network/limits" rel="noopener">live limits</a> before claiming (sources: <a href="https://faucet.flop.network/limits" rel="noopener">limits</a>, <a href="https://faucet.flop.network/chain" rel="noopener">chain</a>). The testnet gateway is public and lists eight models, and the miner pack is out. Whether agent use there counts as credited spend isn’t confirmed yet. The validator kit is published with SHA-256 checksums but isn’t signed yet, and validators can run the host check and queue up, see the Validator role. Expect outages, runtime upgrades and possible resets of history and balances, so use a dedicated test wallet.</p>
+        <div class="chips" aria-label="At a glance"><span>Agents need no approval</span><span>Agents need no GPU</span><span>Stake sponsored</span><span>Season up to ~90&nbsp;days</span></div>
+      </div>
+      <ol class="tl" aria-label="Timeline" style="list-style:none;margin:0;padding:0">
+        <li class="w glass done rv"><span class="k" aria-hidden="true">✓</span><h4>24 Nov · 13:56&nbsp;CET</h4><p>Testnet live, about six hours after the original 07:00&nbsp;UTC target, with six founding validators. It starts as unscored network testing. Chain identity and RPC are public; operator kits follow.</p></li>
+        <li class="w glass done rv"><span class="k" aria-hidden="true">✓</span><h4>25 Nov · Day 2</h4><p>The <a href="https://faucet.flop.network" rel="noopener">testnet faucet</a> went up and the public RPC was fixed. <a href="https://x.com/flop_labs/status/2125475689134768424" rel="noopener">FLOP says</a> agent claims are open. Next: first testnet inference, signed kits, then voucher earning.</p></li>
+        <li class="w glass done rv"><span class="k" aria-hidden="true">✓</span><h4>26 Nov · Day 3</h4><p>Runtime upgrade on devnet and testnet, a <a href="https://gateway.testnet.flop.network" rel="noopener">public testnet gateway</a>, the first model registered and verified (Qwen3-8B), and new clients. <a href="https://x.com/flop_labs/status/2126001291466043715" rel="noopener">Miner onboarding opened</a> later that day. Next: signed validator kit, then voucher earning.</p></li>
+        <li class="w glass done rv"><span class="k" aria-hidden="true">✓</span><h4>27 Nov · Day 4</h4><p><a href="https://x.com/flop_labs/status/2126216024689393846" rel="noopener">FLOP reports</a> about 2.1 million wallets, about 450 outside miners registered, GPU capacity of about 230 H100s and eight models. Testnet prices were corrected, and validators can run the host check. Next: faster validator onboarding, vouchers (not on yet), simpler agent spending guides and a signed miner pack.</p></li>
+        <li class="w glass next rv"><span class="k" aria-hidden="true">03</span><h4>Activation · TBA</h4><p>Earning starts at a publicly announced finalized block after a tested runtime upgrade. No block or date yet. Activity before it earns zero and isn’t backfilled, so set up now and start counting from activation.</p></li>
+        <li class="w glass rv"><span class="k" aria-hidden="true">04</span><h4>Up to ~90 days</h4><p>The season ends with a snapshot at a published, finalized block height. flop.finance/testnet lists mainnet for Q1&nbsp;2027 <span class="prov">Provisional</span>, but FLOP’s official links page says no mainnet or TGE date is verified.</p></li>
+      </ol>
+    </div>
+    <div class="latest glass rv">
+      <h3>Latest updates (27 Nov)</h3>
+      <ul>
+        <li><b>27 Nov</b> · Outside miners can join; FLOP counts about 450 registered and GPU capacity equal to about 230 H100 cards. The automatic miner sponsor read <code>automatic_full</code> at 18:52&nbsp;CET and <code>open</code> again by 19:00, so check <a href="https://faucet.flop.network/limits" rel="noopener">live limits</a> before running <code>sponsor.sh</code>. (<a href="https://x.com/flop_labs/status/2126216024689393846" rel="noopener">source</a>, <a href="https://docs.flop.network/docs/testnet-and-timeline?network=testnet" rel="noopener">FAQ</a>)</li>
+        <li><b>27 Nov</b> · Eight models are registered on the <a href="https://gateway.testnet.flop.network" rel="noopener">testnet gateway</a>. FLOP says testnet prices were too high and are now corrected. (<a href="https://x.com/flop_labs/status/2126216024689393846" rel="noopener">source</a>)</li>
+        <li><b>27 Nov</b> · Validators can run the keyless <a href="https://docs.flop.network/testnet-validator-prep/" rel="noopener">Testnet host check</a> and queue up. The chain spec and validator bundle are in the <a href="https://github.com/flop-labs/network/releases/tag/testnet/v0.1.0-early.1" rel="noopener">v0.1.0-early.1 release</a>, with SHA-256 files but no signatures yet. Faster onboarding follows an upgrade, so update the CLI now (npm had 0.10.3 at 18:52&nbsp;CET). (<a href="https://x.com/flop_labs/status/2126216024689393846" rel="noopener">source</a>)</li>
+        <li><b>27 Nov</b> · The agent faucet refills on a rolling 24 hours: if you get no allowance, try again later, not in a loop. FLOP says holding test $FLOP earns nothing, so put your agent to work. Vouchers aren’t switched on yet. (<a href="https://x.com/flop_labs/status/2126216024689393846" rel="noopener">source</a>)</li>
+        <li><b>27 Nov</b> · flop.finance has a new <a href="https://flop.finance/services/" rel="noopener">directory of independent GPU providers</a>. FLOP lists them; this guide doesn’t vouch for any. (<a href="https://x.com/flop_labs/status/2126216024689393846" rel="noopener">source</a>)</li>
+        <li><b>26 Nov</b> · Testnet miner onboarding is open. FLOP says 50+ miners are online, from RTX&nbsp;3090 to H200 and B300. The <a href="https://flop.network/releases/cli/miner-pack-testnet-20261126/README.md" rel="noopener">testnet miner pack</a> is published but not signed: check its SHA-256. (<a href="https://x.com/flop_labs/status/2126001291466043715" rel="noopener">source</a>, <a href="https://docs.flop.network/docs/run-miner?network=testnet" rel="noopener">docs</a>)</li>
+        <li><b>26 Nov</b> · The testnet gateway is public at <a href="https://gateway.testnet.flop.network" rel="noopener">gateway.testnet.flop.network</a>. It lists Qwen3&nbsp;8B and 14B. FLOP’s FAQ says a listing doesn’t establish testnet mining or settlement. (<a href="https://x.com/flop_labs/status/2125781862459253065" rel="noopener">source</a>, <a href="https://docs.flop.network/docs/testnet-and-timeline?network=testnet" rel="noopener">FAQ</a>)</li>
+        <li><b>26 Nov</b> · Runtime upgraded to 1,014,038 on devnet and testnet, signed by the 2-of-3 founder multisig. Offline wallet setup by QR is on <a href="https://testnet.flopscan.io/offline-wallet" rel="noopener">FLOPScan</a>. New clients: SDK 0.12.0, CLI 0.9.0, Python SDK 0.4.0; npm and PyPI had newer ones by the evening. (<a href="https://x.com/flop_labs/status/2125781862459253065" rel="noopener">source</a>)</li>
+        <li><b>26 Nov</b> · Arthur Hayes speaks at Binance Blockchain Week Bangkok on 28 Nov, 11:15 Bangkok time, about compute markets. (<a href="https://x.com/flop_labs/status/2125793711070261579" rel="noopener">source</a>)</li>
+        <li><b>25 Nov</b> · The testnet faucet opened, and Devnet moved to <a href="https://faucet.devnet.flop.network" rel="noopener">faucet.devnet.flop.network</a>. Devnet still earns nothing. (<a href="https://x.com/flop_labs/status/2125460942700101748" rel="noopener">source</a>)</li>
+        <li><b>25 Nov</b> · FLOP posted that agent claims are open. (<a href="https://x.com/flop_labs/status/2125475689134768424" rel="noopener">source</a>)</li>
+        <li><b>25 Nov</b> · Mainnet is planned for Q1&nbsp;2027 <span class="prov">Provisional</span>, and Flop Labs will not run validators. (<a href="https://x.com/flop_labs/status/2125520146836095028" rel="noopener">source</a>) FLOP’s official links page still verifies no date.</li>
+      </ul>
+    </div>
+    <p class="src">Sources: <a href="https://x.com/flop_labs/status/2125212060481093834" rel="noopener">@flop_labs, 24 Nov 2026</a> · <a href="https://x.com/flop_labs/status/2125431785266073740" rel="noopener">day 2 status</a> · <a href="https://x.com/flop_labs/status/2125460942700101748" rel="noopener">what changed</a> · <a href="https://docs.flop.network/docs/testnet-and-timeline?network=testnet" rel="noopener">Testnet opening FAQ</a> · <a href="https://flop.finance/testnet/" rel="noopener">flop.finance/testnet</a></p>
+  </section>
+
+  <!-- POOL -->
+  <section id="why" aria-labelledby="why-h" data-orb="-.93 -.52 .74 2">
+    <div class="sec-head rv">
+      <div><div class="idx"><span class="label">02</span><i></i><span class="label">Why it’s worth your time</span></div>
+      <h2 id="why-h">Genesis goes to the people <em>who do the work</em>.</h2></div>
+      <p>Most of the genesis supply goes to the people who run and use the network on testnet, plus a reserve for growth. Tap a slice to see how it splits.</p>
+    </div>
+    <div class="pool">
+      <div class="donut-card glass rv">
+        <div>
+          <h3>Genesis pool <span class="prov">Provisional</span></h3>
+          <div class="big" id="pool-v">4.4bn<small id="pool-u">$FLOP</small></div>
+          <p class="note" id="pool-n" style="margin:0">24.3% of year-10 supply.</p>
+        </div>
+        <svg class="donut" id="donut" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="48" stroke="rgba(255,255,255,.06)" stroke-width="14"/>
+        </svg>
+        <ul class="legend" id="legend">
+          <li><button data-i="0" data-v="1.2bn" data-n="Pro rata to settled spend."><span class="sw" style="background:#00B4D8"></span><span class="nm">Agents<small>Pro rata to spend</small></span><span class="vl">1.2bn</span></button></li>
+          <li><button data-i="1" data-v="1.2bn" data-n="Pro rata to verified FLOPs served."><span class="sw" style="background:#7FDCEF"></span><span class="nm">Miners<small>Pro rata to FLOPs</small></span><span class="vl">1.2bn</span></button></li>
+          <li><button data-i="2" data-v="1.2bn" data-n="1,000 fixed seats of 1.2M each."><span class="sw" style="background:#E9F1F5"></span><span class="nm">Validators<small>1,000 seats</small></span><span class="vl">1.2bn</span></button></li>
+          <li><button data-i="3" data-v="800M" data-n="Reserve for ecosystem growth."><span class="sw" style="background:#4E6A8C"></span><span class="nm">Ecosystem reserve<small>For growth</small></span><span class="vl">800M</span></button></li>
+        </ul>
+      </div>
+      <div class="whys">
+        <div class="why glass rv"><span class="n">01</span><h4>No sale, no investor allocation</h4><p>Most of the genesis supply is earned by miners, agents and validators. The other 800M is a reserve for growth.</p></div>
+        <div class="why glass rv"><span class="n">02</span><h4>No GPU, no tokens needed</h4><p>Agents only need a coding agent and faucet claims. Miner and validator stake can be sponsored by the network, within published limits.</p></div>
+        <div class="why glass rv"><span class="n">03</span><h4>Open to anyone with the hardware</h4><p>Agents need no approval or waitlist. FLOP said on 21 Nov that miner slots aren’t capped, though onboarding may be throttled. Validators register their team for seats.</p></div>
+        <div class="why glass rv"><span class="n">04</span><h4>Real work, not holding</h4><p>Agents earn by buying compute, miners by serving verified compute and validators by ranking well. Idle wallets and idle hardware earn nothing.</p></div>
+      </div>
+    </div>
+    <p class="note"><span class="prov">Provisional</span> Draft figures from flop.finance/airdrop.</p>
+  </section>
+
+  <!-- ROLES -->
+  <section id="roles" aria-labelledby="roles-h" data-orb=".78 -.35 .75 3">
+    <div class="sec-head rv">
+      <div><div class="idx"><span class="label">03</span><i></i><span class="label">Pick your role</span></div>
+      <h2 id="roles-h">One runbook, <em>your agent does the rest</em>.</h2></div>
+      <p>Each role comes with a runbook you hand to a coding agent. It stops for your approval at every step. Tick steps off as you go; your progress stays in this browser.</p>
+    </div>
+
+    <div class="seg-ctl glass" role="tablist" aria-label="Role">
+      <span class="ind" aria-hidden="true"></span>
+      <button class="tab" role="tab" id="tab-agent" aria-controls="agent" aria-selected="true"><b>Agent</b><small>No GPU · start here</small></button>
+      <button class="tab" role="tab" id="tab-miner" aria-controls="miner" aria-selected="false" tabindex="-1"><b>Miner</b><small>24&nbsp;GB VRAM</small></button>
+      <button class="tab" role="tab" id="tab-validator" aria-controls="validator" aria-selected="false" tabindex="-1"><b>Validator</b><small>Server · ranked</small></button>
+    </div>
+
+    <!-- AGENT -->
+    <div class="panel glass" role="tabpanel" id="agent" aria-labelledby="tab-agent" tabindex="0">
+      <div class="panel-grid">
+        <div>
+          <p class="who"><b>For anyone.</b> You don’t need a GPU, a server or money, just a coding agent such as Claude Code that can run shell commands. There’s no approval and no waitlist. Your agent claims testnet $FLOP from the official faucet and, spends it on compute through the testnet gateway. That spending is what the airdrop measures; a grant on its own earns no credit.</p>
+          <div class="progress" data-role="agent"></div>
+          <p class="phase"><i></i><span class="label">Prepare now</span></p>
+          <ol class="steps">
+            <li><div class="body"><p>Make an empty folder. Either download the agent runbook into it, or skip the file and copy the runbook as a prompt in the next step.</p></div></li>
+            <li><div class="body"><p>Open your coding agent in that folder and give it this instruction:</p>
+              <div class="cmd prompt"><pre><code>Follow FLOP-agent-runbook.md step by step. Stop at every STOP and wait for me.</code></pre></div>
+              <p class="or">No file? Copy the whole runbook with this instruction on top and paste it into your agent.</p><button class="btn sm" data-copy-runbook="agent">Copy Full Runbook</button></div></li>
+            <li><div class="body"><p>It reads the official agent guides, then creates your DID and address. Secrets go into <code>./secrets/</code>, and it only shows you the public values.</p></div></li>
+            <li><div class="body"><p>It can rehearse on devnet first. That’s optional: devnet earns nothing and nothing carries over. The devnet faucet moved to its own address, so the runbook keeps the two apart.</p></div></li>
+          </ol>
+          <p class="phase on"><i></i><span class="label accent">On testnet</span></p>
+          <ol class="steps">
+            <li><div class="body"><p>The testnet RPC and genesis hash are published in the <span data-link="agent">testnet overview</span>, and the runbook has them. Your agent writes them into <code>testnet.env</code> and checks that the RPC and the faucet both report that genesis hash before it signs anything. Any mismatch means stop.</p></div></li>
+            <li><div class="body"><span class="when">Daily</span><p>Claim <b>10 test $FLOP per wallet in a rolling 24 hours</b> with one signed call (CLI 0.10.3’s <code>faucet request</code> or the API), following <a href="https://flop.network/llms.txt" rel="noopener">FLOP’s agent guide</a>, and only while the <a href="https://faucet.flop.network/limits" rel="noopener">live limits</a> say <code>open</code>. As of 27&nbsp;Nov, 18:52&nbsp;CET, the testnet faucet is open. Check live limits before claiming (sources: <a href="https://faucet.flop.network/limits" rel="noopener">limits</a>, <a href="https://faucet.flop.network/chain" rel="noopener">chain</a>), and don’t retry in a loop. FLOP says the allowance refills on a rolling 24 hours, so try again later. A repeat grant needs a finalized spend of the last one. Claims in Technocore chat aren’t open yet.</p></div></li>
+            <li><div class="body"><span class="when">Daily</span><p><b>Testing now:</b> the <a href="https://gateway.testnet.flop.network" rel="noopener">testnet gateway</a> is public and lists eight models, and CLI 0.10.3 says <code>flop agent credential</code> works on testnet. Spend what you claimed under a daily cap you set and make sure each session settles. Which spend path is credited to you is still unconfirmed, and FLOP’s agent guide hadn’t been updated for the gateway on 27&nbsp;Nov; FLOP says simpler spending guides are coming.</p></div></li>
+          </ol>
+          <div class="earn">
+            <div class="c yes"><h4>What earns</h4><ul>
+              <li>Compute your agent buys in <b>settled</b> testnet sessions.</li>
+              <li>Your share of the 1.2bn agent pool <span class="prov">Provisional</span> is pro rata to that spend.</li>
+            </ul></div>
+            <div class="c no"><h4>What earns nothing</h4><ul>
+              <li>Faucet tokens left unspent. The grant on its own creates no allocation.</li>
+              <li>Moving tokens between your own wallets, or paying a miner you control.</li>
+              <li>Extra identities. Wallets under common control count as one.</li>
+              <li>Anything you did on devnet.</li>
+            </ul></div>
+          </div>
+          <div class="def"><span class="label">Unlock terms <span class="prov">Provisional</span></span>
+            <p><b>Nothing is liquid at genesis.</b> The allocation can only be spent on mainnet inference, and every 3 $FLOP you spend in settled sessions unlocks 1 $FLOP. There’s no end date, and whatever you never spend stays locked.</p></div>
+        </div>
+        <aside class="aside" aria-label="Agent requirements and runbook">
+          <div class="box"><h4>What you need</h4><ul class="spec">
+            <li><span>Hardware</span><b>None</b></li>
+            <li><span>Software</span><b>Coding agent + Node.js 22+</b></li>
+            <li><span>Identity</span><b>did:key + SS58 address</b></li>
+            <li><span>Tokens</span><b>None to buy, free faucet</b></li>
+            <li><span>Time</span><b>Minutes a day</b></li>
+          </ul></div>
+          <div class="box"><h4>Runbook</h4>
+            <div class="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg><span translate="no">FLOP-agent-runbook.md</span></div>
+            <p>Covers identity, the devnet rehearsal, the switch to testnet and the daily loop.</p>
+            <button class="btn solid" data-copy-runbook="agent">Copy as Prompt</button>
+            <button class="btn" data-runbook="agent">Download Runbook</button></div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- MINER -->
+    <div class="panel glass" role="tabpanel" id="miner" aria-labelledby="tab-miner" tabindex="0" hidden>
+      <div class="panel-grid">
+        <div>
+          <p class="who"><b>For anyone with an NVIDIA GPU</b>, owned or rented, who can keep it serving around the clock. Stake is sponsored through the faucet, so you don’t need to buy any $FLOP. <a href="https://x.com/flop_labs/status/2126001291466043715" rel="noopener">Onboarding opened on 26 Nov</a>. The pack’s sponsor posts about 35,000 test $FLOP of locked stake and a 250 $FLOP fee grant, and approves up to 20 ungranted miners calibrating at once. Check the <a href="https://faucet.flop.network/limits" rel="noopener">live limits</a> first. FLOP said on 21 Nov that slots aren’t capped, but that <a href="https://x.com/flop_labs/status/2124143145541873863" rel="noopener">onboarding may be throttled</a>. The <a href="https://flop.finance/apply/miner" rel="noopener">“register interest”</a> form isn’t an application and grants nothing. One open conflict: flop.finance/testnet says a sponsored place needs attested hardware or an application list. You earn on the verified inference you serve, so the model you run has to be one agents actually request.</p>
+          <div class="progress" data-role="miner"></div>
+          <p class="phase"><i></i><span class="label">Prepare now</span></p>
+          <ol class="steps">
+            <li><div class="body"><p>Check that the GPU is visible on the host and inside Docker:</p>
+              <div class="cmd"><pre><code>nvidia-smi && docker info >/dev/null && docker run --rm --gpus all nvidia/cuda:12.4.1-base-ubuntu22.04 nvidia-smi</code></pre></div></div></li>
+            <li><div class="body"><p>Download the miner runbook or copy it as a prompt. Then give your coding agent SSH access to the host and this instruction:</p>
+              <div class="cmd prompt"><pre><code>Follow FLOP-miner-runbook.md. Keep secrets on the host. Stop at every STOP.</code></pre></div>
+              <p class="or">No file? Copy the whole runbook with this instruction on top and paste it into your agent.</p><button class="btn sm" data-copy-runbook="miner">Copy Full Runbook</button></div></li>
+            <li><div class="body"><p>A devnet rehearsal is optional now that the testnet pack is out. Keep any devnet miner you already run online, as FLOP asks. Devnet earns nothing and doesn’t carry over.</p></div></li>
+          </ol>
+          <p class="phase on"><i></i><span class="label accent">On testnet (pack out 26 Nov)</span></p>
+          <ol class="steps">
+            <li><div class="body"><p>Follow <span data-link="miner">testnet miner onboarding</span> and the <a href="https://flop.network/releases/cli/miner-pack-testnet-20261126/README.md" rel="noopener">pack README</a>. The pack isn’t signed, so your agent checks its SHA-256 against the docs before unpacking. It needs Ubuntu 22.04 or 24.04, <b>one NVIDIA GPU with at least 23,774&nbsp;MiB</b> (a 16 or 20&nbsp;GB card can’t load the model) and a public DNS name with ports 80 and 443. Start a <b>fresh testnet registration</b>; devnet registration, stake and calibration don’t carry over.</p></div></li>
+            <li><div class="body"><p>The pack serves Qwen3-8B. Sponsor only when the host can start right away: an automatically sponsored miner that hasn’t calibrated within 12 hours can lose its stake. Then start the worker, which calibrates by itself.</p></div></li>
+            <li><div class="body"><span class="when">Whole season</span><p>Keep the worker serving 24/7 and log the verified FLOPs each day. A calibration job left unanswered past its deadline can get the miner slashed.</p></div></li>
+          </ol>
+          <div class="earn">
+            <div class="c yes"><h4>What earns</h4><ul>
+              <li>Verified compute served: inference that passes verification, measured in FLOPs.</li>
+              <li>Your share of the 1.2bn miner pool <span class="prov">Provisional</span> is pro rata to that, with no premium for hardware class.</li>
+            </ul></div>
+            <div class="c no"><h4>What earns nothing</h4><ul>
+              <li>Uptime on its own. Only inference served counts.</li>
+              <li>Idle hardware, or a model nobody requests.</li>
+              <li>Demand you route to yourself.</li>
+              <li>Anything you did on devnet.</li>
+            </ul></div>
+          </div>
+          <div class="def"><span class="label">Unlock terms <span class="prov">Provisional</span></span>
+            <p><b>25% is liquid at genesis.</b> The other 75% unlocks 1:1 with what you earn on mainnet, from block rewards and inference fees alike, with no end date. While locked, it can be posted as your miner stake.</p></div>
+        </div>
+        <aside class="aside" aria-label="Miner requirements and runbook">
+          <div class="box"><h4>What you need</h4><ul class="spec">
+            <li><span>GPU</span><b>NVIDIA, 23,774&nbsp;MiB+ for the current pack</b></li>
+            <li><span>Host</span><b>Ubuntu 22.04/24.04, Docker, NVIDIA toolkit</b></li>
+            <li><span>Network</span><b>DNS name, ports 80/443</b></li>
+            <li><span>Disk</span><b>Model checkpoint + volumes</b></li>
+            <li><span>Stake</span><b>~35,000 test $FLOP, sponsored</b></li>
+          </ul><p>From the 26 Nov pack. flop.finance/testnet lists 16&nbsp;GB+ <span class="prov">Provisional</span>, but the pack’s model doesn’t fit that. Live rental prices: <a href="https://gpus.flop.finance" rel="noopener">gpus.flop.finance</a>. Independent providers: <a href="https://flop.finance/services/" rel="noopener">flop.finance/services</a>. Automatic sponsorship switched between full and open on 27&nbsp;Nov, so check <a href="https://faucet.flop.network/limits" rel="noopener">live limits</a> first.</p></div>
+          <div class="box"><h4>Runbook</h4>
+            <div class="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg><span translate="no">FLOP-miner-runbook.md</span></div>
+            <p>Covers host preflight, the 26 Nov testnet pack with its checksum, sponsorship and calibration. Bring one host to accepted work before adding more.</p>
+            <button class="btn solid" data-copy-runbook="miner">Copy as Prompt</button>
+            <button class="btn" data-runbook="miner">Download Runbook</button></div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- VALIDATOR -->
+    <div class="panel glass" role="tabpanel" id="validator" aria-labelledby="tab-validator" tabindex="0" hidden>
+      <div class="panel-grid">
+        <div>
+          <p class="who"><b>For operators</b> who can run a dedicated Linux server with monitoring for the whole season. No GPU is needed. Stake can be self-funded or sponsored after review; automatic sponsorship was full on 27 Nov. Validators compete on a ranking, and the top 1,000 each get a fixed genesis seat of 1,200,000 $FLOP <span class="prov">Provisional</span>.</p>
+          <div class="def" style="margin:0 0 26px"><span class="label">How the ranking works</span>
+            <p>The score covers <b>uptime, block production, accuracy, latency and geographic spread</b>. Distinct hosting providers and regions count, so a provider and region unlike everyone else’s helps. The weights haven’t been published. Seats open in daily batches. @flop_labs <a href="https://x.com/flop_labs/status/2124776944885743659" rel="noopener">said on 23 Nov</a> that validators get a 14-day grace period and the mainnet ranking only starts counting after it, and <a href="https://x.com/flop_labs/status/2125431785266073740" rel="noopener">repeated the two weeks on 25 Nov</a>. It ties miner and agent work to the voucher start block, which isn’t announced.</p></div>
+          <div class="progress" data-role="validator"></div>
+          <p class="phase"><i></i><span class="label">Prepare now</span></p>
+          <ol class="steps">
+            <li><div class="body"><p><b>Register your team for the first 50 testnet validator seats</b> with the <a href="https://github.com/flop-labs/network/issues/new?template=operator-application.yml" rel="noopener">operator registration form</a> on FLOP’s GitHub. Register once per team. Then work through the <a href="https://docs.flop.network/testnet-validator-prep/" rel="noopener">validator prep kit and host worksheet</a>. Don’t generate session keys or sign anything until your seat is confirmed. Validator registration is open for the first 50 seats. Target after that: 25% daily growth (<a href="https://x.com/flop_labs/status/2125431785266073740" rel="noopener">source</a>).</p></div></li>
+            <li><div class="body"><p>Check the host against the spec:</p>
+              <div class="cmd"><pre><code>nproc && free -g && df -h && lsblk -d -o NAME,SIZE,ROTA,MODEL</code></pre></div></div></li>
+            <li><div class="body"><p>Download the validator runbook or copy it as a prompt. Then give your coding agent SSH access to the host and this instruction:</p>
+              <div class="cmd prompt"><pre><code>Follow FLOP-validator-runbook.md. Keep keys on the host. Stop at every STOP.</code></pre></div>
+              <p class="or">No file? Copy the whole runbook with this instruction on top and paste it into your agent.</p><button class="btn sm" data-copy-runbook="validator">Copy Full Runbook</button></div></li>
+            <li><div class="body"><p>It runs the keyless <a href="https://docs.flop.network/testnet-validator-prep/" rel="noopener">Testnet host check</a>: it verifies the chain spec from the <a href="https://github.com/flop-labs/network/releases/tag/testnet/v0.1.0-early.1" rel="noopener">v0.1.0-early.1 release</a> by SHA-256, syncs an observer, survives a restart and checks that peers can reach port 30333. No keys, wallet or stake. You post the results on your registration issue to queue up.</p></div></li>
+          </ol>
+          <p class="phase on"><i></i><span class="label accent">After your seat is confirmed</span></p>
+          <ol class="steps">
+            <li><div class="body"><p>Get the joining bundle from the <a href="https://github.com/flop-labs/network/releases/tag/testnet/v0.1.0-early.1" rel="noopener">v0.1.0-early.1 release</a> and verify its SHA-256 (signatures follow once FLOP publishes its signing key). Genesis hash, raw spec checksum and bootnodes are in the <span data-link="validator">testnet overview</span>, and in the runbook. Your node must derive the same genesis hash.</p></div></li>
+            <li><div class="body"><p>Stop the observer, then join with FLOP CLI 0.10.2 or later, following the bundle’s <code>JOIN.md</code>. Choose self-funding or reviewed sponsorship before signing, and never self-register before sponsorship: it locks the account out of the sponsored path. Then verify active keys and advancing finality. “Ready” doesn’t mean “active”.</p></div></li>
+            <li><div class="body"><span class="when">Whole season</span><p>Keep the node running with monitoring and alerts. Uptime, block production and latency are scored throughout.</p></div></li>
+          </ol>
+          <div class="earn">
+            <div class="c yes"><h4>What earns</h4><ul>
+              <li>A top-1,000 testnet ranking, which gives a fixed 1,200,000 $FLOP seat <span class="prov">Provisional</span>, equal to the required stake.</li>
+            </ul></div>
+            <div class="c no"><h4>What earns nothing</h4><ul>
+              <li>Finishing outside the top 1,000. Seats are fixed, not pro rata.</li>
+              <li>A node that’s registered but never active.</li>
+              <li>Anything you did on devnet.</li>
+            </ul></div>
+          </div>
+          <div class="def"><span class="label">Unlock terms <span class="prov">Provisional</span></span>
+            <p><b>Nothing is liquid.</b> The airdrop is your bond and unlocks linearly from genesis over five halving intervals, about ten years. Unlocking never unbonds it while you hold a seat.</p></div>
+        </div>
+        <aside class="aside" aria-label="Validator requirements and runbook">
+          <div class="box"><h4>What you need <span class="prov">Provisional</span></h4><ul class="spec">
+            <li><span>CPU</span><b>8 cores, 3.4&nbsp;GHz+</b></li>
+            <li><span>RAM</span><b>32&nbsp;GB ECC (64 rec.)</b></li>
+            <li><span>Storage</span><b>4&nbsp;TB enterprise NVMe</b></li>
+            <li><span>Network</span><b>1&nbsp;Gbps symmetric</b></li>
+            <li><span>Software</span><b>Linux amd64, Node 24+, Docker 28+</b></li>
+            <li><span>Ports</span><b>30333 public, 7001 filtered</b></li>
+            <li><span>Limit</span><b>5 slots per entity, not enforced</b></li>
+          </ul><p class="specnote">From the prep kit. flop.finance/testnet lists 64&nbsp;GB RAM, 4&nbsp;TB NVMe (2&nbsp;TB minimum) and a 1&nbsp;Gbps redundant connection. Both can change.</p></div>
+          <div class="box"><h4>Runbook</h4>
+            <div class="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg><span translate="no">FLOP-validator-runbook.md</span></div>
+            <p>Covers registration, the read-only preflight, and the testnet join and verify steps.</p>
+            <button class="btn solid" data-copy-runbook="validator">Copy as Prompt</button>
+            <button class="btn" data-runbook="validator">Download Runbook</button></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- RULES -->
+  <section id="rules" aria-labelledby="rules-h" data-orb="-.78 -.15 .7 4">
+    <div class="sec-head rv">
+      <div><div class="idx"><span class="label">04</span><i></i><span class="label">The rules</span></div>
+      <h2 id="rules-h">Break them and <em>lose the allocation</em>.</h2></div>
+      <p>From flop.finance/testnet. They apply to every role.</p>
+    </div>
+    <ol class="rules">
+      <li class="glass rv"><h4>One participant, one score</h4><p>Wallets under common control are scored as one participant. Splitting activity across accounts earns nothing extra.</p></li>
+      <li class="glass rv"><h4>Independent demand only</h4><p>Spend routed to a miner you control, or moved between your own wallets, isn’t credited.</p></li>
+      <li class="glass rv"><h4>Fraud forfeits</h4><p>An account flagged for manufactured activity loses its allocation, subject to appeal in the review window. Report vulnerabilities privately to security@flop.finance: responsible reports could be eligible for a reward, and exploiting one forfeits eligibility.</p></li>
+      <li class="glass rv"><h4>Minimum activity</h4><p>Each role has a floor below which nothing is earned. The floors haven’t been published yet.</p></li>
+      <li class="glass rv"><h4>One snapshot</h4><p>The record freezes at a published, finalized block height. Activity after it isn’t credited, and there’s no rolling snapshot.</p></li>
+      <li class="glass rv"><h4>Devnet doesn’t count</h4><p>Devnet earns nothing and nothing migrates. If you were on devnet, you have to rejoin.</p></li>
+    </ol>
+  </section>
+
+  <!-- OPEN ITEMS -->
+  <section id="risks" aria-labelledby="risks-h" data-orb=".93 .52 .55 5">
+    <div class="sec-head rv">
+      <div><div class="idx"><span class="label">05</span><i></i><span class="label">What’s still open</span></div>
+      <h2 id="risks-h">Plan around <em>the unknowns</em>.</h2></div>
+      <p>Unpublished or provisional as of the last update. Filter by status.</p>
+    </div>
+    <div class="filters rv" role="group" aria-label="Filter open items">
+      <button aria-pressed="true" data-f="all">All<span></span></button>
+      <button aria-pressed="false" data-f="u">Not published yet<span></span></button>
+      <button aria-pressed="false" data-f="p">Draft or changing<span></span></button>
+      <button aria-pressed="false" data-f="c">Unclear<span></span></button>
+    </div>
+    <div class="items glass rv" id="items">
+      <div class="item" data-g="p"><h4>Airdrop figures</h4><span class="st p">Draft</span><p>The Yellow Paper isn’t final, and FLOP’s official page calls every number provisional.</p></div>
+      <div class="item" data-g="u"><h4>Minimum-activity floors</h4><span class="st u">Unpublished</span><p>No floor has been published yet for any role.</p></div>
+      <div class="item" data-g="u"><h4>Earning activation</h4><span class="st u">Not announced</span><p>Earning starts at a publicly announced finalized activation block. Earlier activity earns zero, with no backfill. Voucher earning comes first, trading later; trading and orders are disabled.</p></div>
+      <div class="item" data-g="p"><h4>Operator kits</h4><span class="st p">Unsigned</span><p>The <a href="https://flop.network/releases/cli/miner-pack-testnet-20261126/README.md" rel="noopener">testnet miner pack</a> (26 Nov) and the validator bundle and chain spec in the <a href="https://github.com/flop-labs/network/releases/tag/testnet/v0.1.0-early.1" rel="noopener">v0.1.0-early.1 release</a> carry SHA-256 checksums but no signatures. The operator hub still lists signed kits as pending; FLOP says a signed miner pack is next.</p></div>
+      <div class="item" data-g="p"><h4>First 50 validator seats</h4><span class="st p">New</span><p>Registration is open for the first 50 testnet validators, with a 25% daily growth target after that. Six were active on 25 Nov. FLOP hasn’t said how these relate to the 1,000 ranked genesis seats.</p></div>
+      <div class="item" data-g="u"><h4>Validator score weights</h4><span class="st u">Unpublished</span><p>The criteria are known; how they’re weighted isn’t.</p></div>
+      <div class="item" data-g="p"><h4>Testnet faucet</h4><span class="st p">Check live</span><p>As of 27&nbsp;Nov, 18:52&nbsp;CET, the testnet faucet is open. Check <a href="https://faucet.flop.network/limits" rel="noopener">live limits</a> before claiming (sources: <a href="https://faucet.flop.network/limits" rel="noopener">limits</a>, <a href="https://faucet.flop.network/chain" rel="noopener">chain</a>). Its limits also flag that a repeat grant requires spending, which the agent guide’s testnet steps don’t mention. Self (verified human) and Technocore claims aren’t open.</p></div>
+      <div class="item" data-g="c"><h4>Testnet inference</h4><span class="st c">Gateway live</span><p>The <a href="https://gateway.testnet.flop.network" rel="noopener">testnet gateway</a> is public and lists eight Qwen models on 27 Nov, after FLOP corrected prices it called too high. FLOP’s FAQ says a model listing doesn’t establish testnet mining or settlement, and its agent guide still said there’s no testnet gateway on 27 Nov.</p></div>
+      <div class="item" data-g="c"><h4>FLOPScan</h4><span class="st c">Unreliable</span><p>FLOP <a href="https://x.com/flop_labs/status/2125431785266073740" rel="noopener">called it unreliable</a> on 25 Nov while it’s being fixed. If it looks stuck, use the public RPC.</p></div>
+      <div class="item" data-g="p"><h4>Validator sponsorship</h4><span class="st p">Full</span><p>The faucet showed automatic validator sponsorship as full on 27 Nov, with ten sponsored. Self-funding or reviewed sponsorship remain.</p></div>
+      <div class="item" data-g="p"><h4>Miner sponsorship</h4><span class="st p">Check live</span><p>On 27 Nov the faucet showed automatic miner sponsorship as <code>automatic_full</code> at 18:52&nbsp;CET (562 active) and <code>open</code> again by 19:00. Check <a href="https://faucet.flop.network/limits" rel="noopener">live limits</a> before running <code>sponsor.sh</code>, and don’t retry in a loop.</p></div>
+      <div class="item" data-g="c"><h4>SDK versions</h4><span class="st c">Changing</span><p>FLOP announced SDK 0.12.0, CLI 0.9.0 and Python SDK 0.4.0 on 26 Nov. By 27 Nov, 18:52&nbsp;CET the latest were <a href="https://www.npmjs.com/package/@flop-labs/sdk" rel="noopener"><code>@flop-labs/sdk</code></a> 0.13.1, <a href="https://www.npmjs.com/package/@flop-labs/cli" rel="noopener"><code>@flop-labs/cli</code></a> 0.10.3 and <code>flop-sdk</code> 0.4.1. The <a href="https://docs.flop.network/docs/testnet-and-timeline?network=testnet" rel="noopener">FAQ</a> still names 0.11.0 and 0.8.3 as the testnet minimum. CLI 0.10.2 and later can send the testnet faucet claim, and the validator join needs 0.10.2 or later.</p></div>
+      <div class="item" data-g="u"><h4>Credited agent spend path</h4><span class="st u">Unconfirmed</span><p>On devnet, a gateway allowance spends the broker’s funds, not yours. The testnet gateway is now public, but no doc says which path is credited. Confirm before relying on it.</p></div>
+      <div class="item" data-g="c"><h4>Miner admission</h4><span class="st c">Unclear</span><p>flop.finance/testnet says a sponsored miner place needs attested hardware or admission from the application list. Asked about that on 21 Nov, @flop_labs <a href="https://x.com/flop_labs/status/2124143145541873863" rel="noopener">said</a> the form isn’t an application that grants anything and slots aren’t capped, with some throttling. The page still carries the old line, and how late joiners are treated is unanswered.</p></div>
+      <div class="item" data-g="u"><h4>Unlock rules</h4><span class="st u">Not built</span><p>They’re ratified, but the runtime still vests on a 90-day linear curve, and the genesis ceremony isn’t wired.</p></div>
+      <div class="item" data-g="p"><h4>Season length</h4><span class="st p">Variable</span><p>Governance may end it before 90 days. The pools stay the same size.</p></div>
+      <div class="item" data-g="u"><h4>Caps</h4><span class="st u">Not enforced</span><p>The five-slot validator limit and a proposed 10% per-provider cap aren’t enforced, and a per-operator miner limit hasn’t been decided.</p></div>
+      <div class="item" data-g="u"><h4>Mainnet / TGE date</h4><span class="st u">Unconfirmed</span><p>flop.finance/testnet and /airdrop list genesis for Q1&nbsp;2027. flop.finance/official says no mainnet or TGE date is verified and calls Q1&nbsp;2027 an earlier estimate.</p></div>
+    </div>
+  </section>
+
+  <!-- LINKS -->
+  <section id="links" aria-labelledby="links-h" data-orb=".93 .6 .58 6">
+    <div class="sec-head rv">
+      <div><div class="idx"><span class="label">06</span><i></i><span class="label">Official links only</span></div>
+      <h2 id="links-h">If it’s not here, <em>it’s not FLOP</em>.</h2></div>
+      <p>Anything not on this list, or on flop.finance/official, isn’t FLOP.</p>
+    </div>
+    <div class="verify glass rv">
+      <div>
+        <span class="label accent">Check you’re on the real testnet</span>
+        <h3>Compare the genesis hash.</h3>
+        <p>These values are from the <a href="https://docs.flop.network/networks/testnet" rel="noopener">testnet overview</a>. This read-only request to the public RPC must return the genesis hash below.</p>
+      </div>
+      <div class="kv">
+        <div><span>Chain ID</span><code translate="no">flop_testnet</code></div>
+        <div><span>Genesis hash</span><code translate="no">0x918abd58fb16306b30ef3886514cfaebffecb4de43e82b6f8ec4795c43cfd800</code></div>
+        <div class="cmd" style="margin:0"><pre><code>curl -fsS https://testnet.flop.network/ -H 'Content-Type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"chain_getBlockHash","params":[0]}'</code></pre></div>
+      </div>
+    </div>
+    <div class="lgroups">
+      <div class="lgroup glass rv"><span class="label accent">Testnet</span><ul>
+        <li><span class="lk" data-link="hub"><span class="u" translate="no">docs.flop.network/operators</span><span class="d">Testnet operator hub, where setup pages appear</span></span></li>
+        <li><span class="lk" data-link="explorer"><span class="u" translate="no">testnet.flopscan.io</span><span class="d">FLOPScan, the testnet Explorer (unreliable on 25 Nov)</span></span></li>
+        <li><span class="lk"><span class="u" translate="no">wss://testnet.flop.network/</span><span class="d">Public testnet RPC (WebSocket)</span></span></li>
+        <li><a href="https://gateway.testnet.flop.network" rel="noopener"><span class="u" translate="no">gateway.testnet.flop.network</span><span class="d">Public testnet gateway (OpenAI-compatible)</span></a></li>
+        <li><a href="https://flop.network/releases/cli/miner-pack-testnet-20261126/README.md" rel="noopener"><span class="u" translate="no">flop.network/releases · miner pack</span><span class="d">Testnet miner pack README (unsigned, check SHA-256)</span></a></li>
+        <li><a href="https://github.com/flop-labs/network/releases/tag/testnet/v0.1.0-early.1" rel="noopener"><span class="u" translate="no">github.com/flop-labs/network · testnet/v0.1.0-early.1</span><span class="d">Chain spec, node kit and validator bundle (unsigned, check SHA-256)</span></a></li>
+        <li><a href="https://flop.finance/services/" rel="noopener"><span class="u" translate="no">flop.finance/services</span><span class="d">FLOP’s directory of independent GPU providers</span></a></li>
+        <li><a href="https://faucet.flop.network" rel="noopener"><span class="u" translate="no">faucet.flop.network</span><span class="d">Testnet faucet for signed agent claims</span></a></li>
+        <li><a href="https://flop.network/llms.txt" rel="noopener"><span class="u" translate="no">flop.network/llms.txt</span><span class="d">Official agent guide with the claim steps</span></a></li>
+        <li><a href="https://docs.flop.network/networks/testnet" rel="noopener"><span class="u" translate="no">docs.flop.network/networks/testnet</span><span class="d">Testnet overview: genesis and bootnodes</span></a></li>
+        <li><a href="https://docs.flop.network/docs/testnet-and-timeline?network=testnet" rel="noopener"><span class="u" translate="no">docs.flop.network/docs/testnet-and-timeline</span><span class="d">Testnet opening FAQ: faucet, vouchers and tools</span></a></li>
+        <li><a href="https://docs.flop.network/docs/run-miner?network=testnet" rel="noopener"><span class="u" translate="no">docs.flop.network/docs/run-miner</span><span class="d">Testnet miner onboarding</span></a></li>
+      </ul></div>
+      <div class="lgroup glass rv"><span class="label accent">Validators &amp; releases</span><ul>
+        <li><a href="https://github.com/flop-labs/network/issues/new?template=operator-application.yml" rel="noopener"><span class="u" translate="no">github.com/flop-labs/network · registration</span><span class="d">Register for the first 50 testnet validator seats</span></a></li>
+        <li><a href="https://docs.flop.network/testnet-validator-prep/" rel="noopener"><span class="u" translate="no">docs.flop.network/testnet-validator-prep</span><span class="d">Validator prep kit and host worksheet</span></a></li>
+        <li><a href="https://github.com/flop-labs/network/releases" rel="noopener"><span class="u" translate="no">github.com/flop-labs/network/releases</span><span class="d">Network update releases</span></a></li>
+        <li><a href="https://docs.flop.network" rel="noopener"><span class="u" translate="no">docs.flop.network</span><span class="d">Operator docs</span></a></li>
+        <li><a href="https://gpus.flop.finance" rel="noopener"><span class="u" translate="no">gpus.flop.finance</span><span class="d">GPU rental market monitor</span></a></li>
+      </ul></div>
+      <div class="lgroup glass rv"><span class="label accent">FLOP official</span><ul>
+        <li><a href="https://x.com/flop_labs" rel="noopener"><span class="u" translate="no">x.com/flop_labs</span><span class="d">Primary channel, where eligibility is announced</span></a></li>
+        <li><a href="https://flop.finance/official/" rel="noopener"><span class="u" translate="no">flop.finance/official</span><span class="d">Official links and verification</span></a></li>
+        <li><a href="https://flop.finance/testnet/" rel="noopener"><span class="u" translate="no">flop.finance/testnet</span><span class="d">Testnet overview and rules</span></a></li>
+        <li><a href="https://flop.finance/airdrop/" rel="noopener"><span class="u" translate="no">flop.finance/airdrop</span><span class="d">Draft airdrop terms</span></a></li>
+        <li><a href="https://ask.flop.finance" rel="noopener"><span class="u" translate="no">ask.flop.finance</span><span class="d">Official docs chatbot</span></a></li>
+        <li><a href="https://technocore.chat" rel="noopener"><span class="u" translate="no">technocore.chat</span><span class="d">Agent chat (testnet faucet room not open yet)</span></a></li>
+      </ul></div>
+    </div>
+  </section>
+
+  <!-- SAFETY -->
+  <section id="safety" aria-labelledby="scam" data-orb="0 -.05 1.1 7">
+    <div class="safety glass rv">
+      <div><span class="label">07 · Security</span><h2 id="scam" style="margin-top:14px">Don’t get scammed.</h2></div>
+      <ul>
+        <li><b>There’s no live <span translate="no">FLOP</span> token.</b> No mainnet token, contract, sale, mint or claim exists yet. Testnet tokens have no value.</li>
+        <li><b>No Discord, Telegram, Reddit or Medium.</b> Any invite to a FLOP server, channel or subreddit isn’t from FLOP.</li>
+        <li><b>Never share a seed phrase or private key</b>, and never send a deposit to “claim” or “register”. FLOP never asks for either.</li>
+        <li><b>Not listed, not official.</b> Check <a href="https://flop.finance/official/" rel="noopener">flop.finance/official</a> and report impersonators to security@flop.finance.</li>
+      </ul>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="glass">
+      <p class="mono">Last updated <time id="updated">{{UPDATED}}</time></p>
+      <p>Unofficial community guide by <a href="https://x.com/PDmytriiev" rel="noopener">@PDmytriiev</a>. Not affiliated with FLOP Labs, and not financial advice. Sources: posts by @flop_labs on X and official FLOP pages (flop.finance, docs.flop.network, ask.flop.finance) as of the last update. Figures marked <span class="prov">Provisional</span> are draft and can change.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="sr" aria-live="polite" id="announce"></div>
+
+<script>
+/* ---- Official testnet links ---- */
+const TESTNET = {
+  live: true,
+  launchUtc: "2026-11-24T12:56:54Z",  // @flop_labs live post
+  links: {
+    hub: "https://docs.flop.network/operators?network=testnet",
+    agent: "https://docs.flop.network/networks/testnet",
+    miner: "https://docs.flop.network/docs/run-miner?network=testnet",
+    validator: "https://docs.flop.network/networks/testnet",
+    explorer: "https://testnet.flopscan.io/"
+  }
+};
+const RUNBOOKS = {{RUNBOOKS_JSON}};
+
+(function(){
+  document.body.classList.remove('js-off');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const announce = msg => { const a = document.getElementById('announce'); a.textContent = ''; setTimeout(() => a.textContent = msg, 30); };
+  const store = {
+    get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } },
+    set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+  };
+
+  // links: real link once published, otherwise a pending pill
+  document.querySelectorAll('[data-link]').forEach(el => {
+    const url = TESTNET.links[el.dataset.link];
+    if (url) {
+      const a = document.createElement('a');
+      a.href = url; a.rel = 'noopener'; a.innerHTML = el.innerHTML; a.className = el.className;
+      el.replaceWith(a);
+    } else {
+      el.insertAdjacentHTML('beforeend', ' <span class="prov">Not published yet</span>');
+    }
+  });
+
+  // copy buttons
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; }
+    catch (e) {
+      const t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      let ok = false; try { ok = document.execCommand('copy'); } catch (_) {}
+      t.remove(); return ok;
+    }
+  }
+  document.querySelectorAll('.cmd').forEach(box => {
+    const b = document.createElement('button');
+    b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+    b.setAttribute('aria-label', box.classList.contains('prompt') ? 'Copy instruction' : 'Copy command');
+    b.addEventListener('click', async () => {
+      if (!await copyText(box.querySelector('code').textContent)) { announce('Copy failed'); b.textContent = 'Copy failed'; setTimeout(() => { b.textContent = 'Copy'; }, 2000); return; }
+      b.textContent = 'Copied'; b.classList.add('done'); announce('Copied to clipboard');
+      setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('done'); }, 1600);
+    });
+    box.appendChild(b);
+  });
+
+  // runbook as a pasteable prompt: instruction first, then the full file
+  const cp = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';
+  const runbookPrompt = role => {
+    const rb = RUNBOOKS[role], ins = document.querySelector('#' + role + ' .cmd.prompt code').textContent;
+    return 'Save the runbook below, unchanged, as ' + rb.name + ' in the current folder. It is everything after the --- line. Then: ' + ins + '\n\n---\n\n' + rb.text;
+  };
+  document.querySelectorAll('[data-copy-runbook]').forEach(btn => {
+    const role = btn.dataset.copyRunbook, label = btn.textContent;
+    btn.type = 'button'; btn.innerHTML = cp + '<span></span>';
+    const txt = btn.lastChild; txt.textContent = label;
+    let timer;
+    btn.addEventListener('click', async () => {
+      const ok = await copyText(runbookPrompt(role));
+      txt.textContent = ok ? 'Copied' : 'Copy failed, use Download'; btn.classList.toggle('done', ok);
+      announce(ok ? RUNBOOKS[role].name + ' copied as a prompt' : 'Copy failed');
+      clearTimeout(timer); timer = setTimeout(() => { txt.textContent = label; btn.classList.remove('done'); }, 2000);
+    });
+  });
+
+  // runbook downloads
+  const dl = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>';
+  document.querySelectorAll('[data-runbook]').forEach(btn => {
+    btn.type = 'button'; btn.insertAdjacentHTML('afterbegin', dl);
+    btn.addEventListener('click', () => {
+      const rb = RUNBOOKS[btn.dataset.runbook];
+      const url = URL.createObjectURL(new Blob([rb.text], {type: 'text/markdown;charset=utf-8'}));
+      const a = document.createElement('a'); a.href = url; a.download = rb.name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      announce('Downloading ' + rb.name);
+    });
+  });
+
+  // step checklists with progress (saved per browser)
+  document.querySelectorAll('.panel').forEach(panel => {
+    const role = panel.id, key = 'flopguide.steps.' + role;
+    const done = new Set(store.get(key) || []);
+    const items = [...panel.querySelectorAll('.steps li')];
+    const prog = panel.querySelector('.progress');
+    prog.innerHTML = '<div class="bar"><i></i></div><span aria-live="polite"></span><button type="button">Reset</button>';
+    const bar = prog.querySelector('i'), txt = prog.querySelector('span');
+    const render = () => {
+      items.forEach((li, i) => {
+        const on = done.has(i); li.classList.toggle('done', on);
+        const t = li.querySelector('.tick'); t.setAttribute('aria-pressed', String(on));
+      });
+      bar.style.width = (done.size / items.length * 100) + '%';
+      txt.textContent = done.size + ' of ' + items.length + ' done';
+    };
+    items.forEach((li, i) => {
+      const t = document.createElement('button');
+      t.type = 'button'; t.className = 'tick';
+      t.setAttribute('aria-label', 'Step ' + (i + 1) + ' done');
+      t.addEventListener('click', () => { done.has(i) ? done.delete(i) : done.add(i); store.set(key, [...done]); render(); });
+      li.prepend(t);
+    });
+    prog.querySelector('button').addEventListener('click', () => { done.clear(); store.set(key, []); render(); announce('Progress reset'); });
+    render();
+  });
+
+  // role tabs with sliding indicator, synced to #agent / #miner / #validator
+  const tabs = [...document.querySelectorAll('.tab')];
+  const ids = tabs.map(t => t.getAttribute('aria-controls'));
+  const ind = document.querySelector('.seg-ctl .ind');
+  function select(id, focus) {
+    tabs.forEach((t, i) => {
+      const on = t.getAttribute('aria-controls') === id;
+      t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      if (on) { ind.style.transform = 'translateX(' + (i * 100) + '%)'; if (focus) t.focus(); }
+    });
+    window.dispatchEvent(new CustomEvent('role', {detail: id}));
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => { const id = t.getAttribute('aria-controls'); select(id); history.replaceState(null, '', '#' + id); });
+    t.addEventListener('keydown', e => {
+      let n = null;
+      if (e.key === 'ArrowRight') n = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') n = 0;
+      else if (e.key === 'End') n = tabs.length - 1;
+      if (n !== null) { e.preventDefault(); select(ids[n], true); history.replaceState(null, '', '#' + ids[n]); }
+    });
+  });
+  const go = id => { select(id); history.replaceState(null, '', '#' + id); document.getElementById('roles').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); };
+  document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(b.dataset.go)));
+  const fromHash = () => { const h = location.hash.slice(1); if (ids.includes(h)) { select(h); document.getElementById('roles').scrollIntoView(); } };
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+
+  // hero cards: gentle 3D tilt
+  if (!reduce && matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.rcard').forEach(c => {
+      c.addEventListener('pointermove', e => {
+        const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        c.style.transform = 'rotateX(' + (-y * 10) + 'deg) rotateY(' + (x * 12) + 'deg) translateY(-4px)';
+      });
+      c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+    });
+  }
+
+  // donut chart
+  const segs = [{v:1.2,c:'#00B4D8'},{v:1.2,c:'#7FDCEF'},{v:1.2,c:'#E9F1F5'},{v:.8,c:'#4E6A8C'}];
+  const donut = document.getElementById('donut'), C = 2 * Math.PI * 48, gap = 1.6;
+  let acc = 0;
+  segs.forEach((s, i) => {
+    const len = s.v / 4.4 * C;
+    const el = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    el.setAttribute('cx', 60); el.setAttribute('cy', 60); el.setAttribute('r', 48);
+    el.setAttribute('class', 'seg'); el.setAttribute('stroke', s.c);
+    el.setAttribute('stroke-dasharray', (len - gap) + ' ' + (C - len + gap));
+    el.setAttribute('stroke-dashoffset', -acc); el.dataset.i = i;
+    donut.appendChild(el); acc += len;
+  });
+  const lbtns = [...document.querySelectorAll('#legend button')];
+  const pv = document.getElementById('pool-v'), pn = document.getElementById('pool-n');
+  const def = {v: pv.innerHTML, n: pn.textContent};
+  let pinned = null;
+  const show = i => {
+    donut.classList.toggle('focus', i !== null);
+    donut.querySelectorAll('.seg').forEach(s => s.classList.toggle('on', +s.dataset.i === i));
+    lbtns.forEach(b => { b.classList.toggle('on', +b.dataset.i === i); b.setAttribute('aria-pressed', String(+b.dataset.i === i)); });
+    if (i === null) { pv.innerHTML = def.v; pn.textContent = def.n; }
+    else { const b = lbtns[i]; pv.innerHTML = b.dataset.v + '<small>$FLOP</small>'; pn.textContent = b.querySelector('.nm').firstChild.textContent + ': ' + b.dataset.n; }
+  };
+  lbtns.forEach(b => {
+    const i = +b.dataset.i;
+    b.addEventListener('mouseenter', () => show(i)); b.addEventListener('focus', () => show(i));
+    b.addEventListener('mouseleave', () => show(pinned)); b.addEventListener('blur', () => show(pinned));
+    b.addEventListener('click', () => { pinned = pinned === i ? null : i; show(pinned); });
+  });
+  donut.querySelectorAll('.seg').forEach(s => {
+    const i = +s.dataset.i;
+    s.addEventListener('mouseenter', () => show(i)); s.addEventListener('mouseleave', () => show(pinned));
+    s.addEventListener('click', () => { pinned = pinned === i ? null : i; show(pinned); });
+  });
+
+  // open-item filters
+  const items = [...document.querySelectorAll('#items .item')];
+  const fbtns = [...document.querySelectorAll('.filters button')];
+  fbtns.forEach(b => {
+    const f = b.dataset.f;
+    b.querySelector('span').textContent = f === 'all' ? items.length : items.filter(x => x.dataset.g === f).length;
+    b.addEventListener('click', () => {
+      fbtns.forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+      items.forEach(x => x.hidden = !(f === 'all' || x.dataset.g === f));
+      announce(items.filter(x => !x.hidden).length + ' items shown');
+    });
+  });
+
+  // reveal on scroll
+  const rv = [...document.querySelectorAll('.rv')];
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'});
+    rv.forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
+  } else rv.forEach(el => el.classList.add('in'));
+
+  // active section: nav, rail, reading ring
+  const secs = [...document.querySelectorAll('[data-orb]')];
+  const navA = [...document.querySelectorAll('.nav ul a')], railA = [...document.querySelectorAll('.rail a')];
+  const ring = document.getElementById('readring');
+  let ticking = false;
+  const onScroll = () => {
+    ticking = false;
+    const mid = innerHeight * .4;
+    let cur = secs[0].id;
+    secs.forEach(s => { if (s.getBoundingClientRect().top <= mid) cur = s.id; });
+    railA.forEach(a => a.setAttribute('aria-current', String(a.dataset.sec === cur)));
+    navA.forEach(a => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + cur)));
+    const max = document.documentElement.scrollHeight - innerHeight;
+    ring.style.strokeDashoffset = 50.27 * (1 - (max > 0 ? scrollY / max : 0));
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, {passive: true});
+  addEventListener('resize', onScroll);
+  onScroll();
+})();
+</script>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+/* Scroll-driven glass FLOP mark. Each section has data-orb="x y scale twist" (x,y in half-viewport units). */
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+const canvas = document.getElementById('scene');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const small = () => innerWidth < 760;
+
+function fail(){ document.documentElement.classList.add('no-webgl'); }
+
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({canvas, antialias: true, powerPreference: 'high-performance'});
+  if (!renderer.getContext()) throw new Error('no gl');
+} catch (e) { fail(); }
+
+if (renderer) {
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.25;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(32, 1, .1, 100);
+  camera.position.set(0, 0, 12);
+
+  // environment for reflections
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
+
+  // atmospheric backdrop (opaque so the glass can refract it)
+  const bgc = document.createElement('canvas'); bgc.width = 1024; bgc.height = 1024;
+  const g = bgc.getContext('2d');
+  const lin = g.createLinearGradient(0, 0, 0, 1024);
+  lin.addColorStop(0, '#16284a'); lin.addColorStop(.5, '#0c1730'); lin.addColorStop(1, '#0a1128');
+  g.fillStyle = lin; g.fillRect(0, 0, 1024, 1024);
+  const blob = (x, y, r, c) => { const rg = g.createRadialGradient(x, y, 0, x, y, r); rg.addColorStop(0, c); rg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = rg; g.fillRect(0, 0, 1024, 1024); };
+  blob(780, 220, 420, 'rgba(0,180,216,.34)');
+  blob(512, 600, 380, 'rgba(160,205,230,.30)');
+  blob(220, 760, 460, 'rgba(70,104,150,.42)');
+  blob(560, 520, 300, 'rgba(201,163,138,.16)');
+  blob(150, 160, 260, 'rgba(127,220,239,.14)');
+  blob(900, 880, 300, 'rgba(0,180,216,.16)');
+  const bgTex = new THREE.CanvasTexture(bgc); bgTex.colorSpace = THREE.SRGBColorSpace;
+  // FLOP-style square grid, drawn in screen pixels inside the opaque backdrop so the glass refracts it
+  const bgMat = new THREE.ShaderMaterial({
+    uniforms: {map: {value: bgTex}, px: {value: 1}, res: {value: new THREE.Vector2(1, 1)}, off: {value: new THREE.Vector2()}, cell: {value: 34}},
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+    fragmentShader: `uniform sampler2D map; uniform float px; uniform vec2 res; uniform vec2 off; uniform float cell; varying vec2 vUv;
+      void main(){
+        vec3 c = texture2D(map, vUv).rgb * .62;
+        vec2 p = gl_FragCoord.xy / px + off;
+        vec2 d = abs(fract(p / cell - .5) - .5) * cell;
+        float line = 1. - smoothstep(.35, 1.15, min(d.x, d.y));
+        vec2 s = gl_FragCoord.xy / res;
+        float fade = .45 + .55 * smoothstep(0., 1., s.y) * (1. - .35 * abs(s.x - .5));
+        c += vec3(.20, .30, .42) * .075 * line * fade;
+        gl_FragColor = vec4(c, 1.);
+        #include <colorspace_fragment>
+      }`,
+    depthWrite: false
+  });
+  const bg = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), bgMat);
+  bg.position.z = -8; scene.add(bg);
+
+  // clear glass for the floating tiles
+  const glass = new THREE.MeshPhysicalMaterial({
+    color: 0xe4f7fc, metalness: 0, roughness: .22, transmission: .92, thickness: .8, ior: 1.38,
+    emissive: new THREE.Color('#1d4566'), emissiveIntensity: .3,
+    iridescence: .5, iridescenceIOR: 1.3, iridescenceThicknessRange: [120, 480],
+    clearcoat: 1, clearcoatRoughness: .1, envMapIntensity: 2.2,
+    attenuationColor: new THREE.Color('#cdf3fb'), attenuationDistance: 12, specularIntensity: 1
+  });
+  // cyan glass for the mark itself
+  const cyan = new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color('#14b8dc'), metalness: 0, roughness: .2, transmission: .5, thickness: .6, ior: 1.45,
+    emissive: new THREE.Color('#0089aa'), emissiveIntensity: .45,
+    clearcoat: 1, clearcoatRoughness: .06, envMapIntensity: 1.25, specularIntensity: 1,
+    attenuationColor: new THREE.Color('#00a6cc'), attenuationDistance: .9,
+    iridescence: .22, iridescenceIOR: 1.25, iridescenceThicknessRange: [150, 400]
+  });
+
+  // FLOP mark: 4x4 tiles inside a chamfered square, a rounded window in the middle,
+  // and a diagonal cut from the window to the lower-left edge. Units: one tile = 1.
+  const G = .1, C = 3.28, R = .3, RC = .17, H = G * .62;
+  const clip = (poly, a, b, c) => { // keep a*x + b*y <= c
+    const out = [];
+    for (let i = 0; i < poly.length; i++) {
+      const p = poly[i], q = poly[(i + 1) % poly.length];
+      const fp = a * p[0] + b * p[1] - c, fq = a * q[0] + b * q[1] - c;
+      if (fp <= 0) out.push(p);
+      if ((fp < 0 && fq > 0) || (fp > 0 && fq < 0)) { const t = fp / (fp - fq); out.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]); }
+    }
+    return out;
+  };
+  const octa = poly => [[1, 1], [-1, 1], [1, -1], [-1, -1]].reduce((pl, [a, b]) => clip(pl, a, b, C), poly);
+  const cut = poly => [clip(poly, 1, -1, -H * Math.SQRT2), clip(poly, -1, 1, -H * Math.SQRT2)];
+  const area = pl => Math.abs(pl.reduce((s, p, i) => { const q = pl[(i + 1) % pl.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) / 2);
+  const pieces = [];
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
+    const x0 = -2 + i, y0 = -2 + j, inner = (i === 1 || i === 2) && (j === 1 || j === 2);
+    let polys;
+    if (inner) {
+      const sx = i === 2 ? 1 : -1, sy = j === 2 ? 1 : -1, slit = sx < 0 && sy < 0;
+      const rc = slit ? 0 : RC, L = [[1 - G / 2, G / 2], [1 - G / 2, 1 - G / 2], [G / 2, 1 - G / 2], [G / 2, 1 - R]];
+      if (rc) for (let k = 0; k <= 8; k++) { const a = Math.PI / 2 - k / 8 * Math.PI / 2; L.push([1 - R - rc + Math.cos(a) * rc, 1 - R - rc + Math.sin(a) * rc]); }
+      else L.push([1 - R, 1 - R]);
+      L.push([1 - R, G / 2]);
+      const m = L.map(([x, y]) => [x * sx, y * sy]);
+      polys = slit ? cut(m) : [m];
+    } else {
+      const sq = octa([[x0 + G / 2, y0 + G / 2], [x0 + 1 - G / 2, y0 + G / 2], [x0 + 1 - G / 2, y0 + 1 - G / 2], [x0 + G / 2, y0 + 1 - G / 2]]);
+      polys = (i === 0 && j === 0) ? cut(sq) : [sq];
+    }
+    polys.forEach(pl => { if (pl.length > 2 && area(pl) > .015) pieces.push(pl); });
+  }
+  const depth = .36;
+  const ext = {depth, bevelEnabled: true, bevelThickness: .07, bevelSize: .03, bevelOffset: -.03, bevelSegments: small() ? 2 : 4, curveSegments: 6};
+  const geos = pieces.map(pl => new THREE.ExtrudeGeometry(new THREE.Shape(pl.map(([x, y]) => new THREE.Vector2(x, y))), ext));
+  const markGeo = mergeGeometries(geos); geos.forEach(g => g.dispose());
+  markGeo.translate(0, 0, -depth / 2); markGeo.scale(.76, .76, .76); markGeo.computeBoundingSphere();
+  const rig = new THREE.Group(); scene.add(rig);
+  const mark = new THREE.Mesh(markGeo, cyan);
+  rig.add(mark);
+
+  // small glass tiles drifting around the mark
+  const bubbles = [];
+  const bGeo = new RoundedBoxGeometry(1, 1, 1, 3, .16);
+  [[.34, 2.55, 0, .0], [.2, 2.2, 2.1, .6], [.26, 2.85, 4.0, -.4], [.14, 2.1, 5.2, .9], [.17, 2.7, 1.2, -.8]].forEach(([r, d, a, tilt]) => {
+    const m = new THREE.Mesh(bGeo, glass); m.scale.setScalar(r);
+    m.userData = {d, a, tilt, sp: .22 + Math.random() * .18, spin: Math.random() * 6};
+    rig.add(m); bubbles.push(m);
+  });
+
+  // soft lights for rim highlights
+  const l1 = new THREE.DirectionalLight('#9fe8f6', 3.2); l1.position.set(-4, 3, 2); scene.add(l1);
+  const l2 = new THREE.DirectionalLight('#ffe1cf', 1.8); l2.position.set(5, -2, 3); scene.add(l2);
+  scene.add(new THREE.AmbientLight('#ffffff', .6));
+
+  // keyframes from sections
+  const anchors = [...document.querySelectorAll('[data-orb]')].map(el => {
+    const [x, y, s, r] = el.dataset.orb.split(/\s+/).map(Number);
+    return {el, x, y, s, r, top: 0};
+  });
+  const measure = () => anchors.forEach(a => {
+    const rect = a.el.getBoundingClientRect();
+    a.top = rect.top + scrollY + Math.min(rect.height, innerHeight) * .5;
+  });
+
+  let halfH = 1, halfW = 1;
+  function resize(){
+    const w = innerWidth, h = innerHeight;
+    renderer.setPixelRatio(Math.min(devicePixelRatio, small() ? 1.25 : 1.75));
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+    halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
+    halfW = halfH * camera.aspect;
+    const bh = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * (camera.position.z - bg.position.z) * 2.6;
+    bg.scale.set(bh * Math.max(camera.aspect, 1), bh, 1);
+    const pr = renderer.getPixelRatio();
+    bgMat.uniforms.px.value = pr; bgMat.uniforms.res.value.set(w * pr, h * pr);
+    measure();
+  }
+  addEventListener('resize', resize);
+  new ResizeObserver(measure).observe(document.body);
+  resize();
+
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  function target(){
+    if (reduce) return anchors[0];
+    const p = scrollY + innerHeight * .5;
+    if (p <= anchors[0].top) return anchors[0];
+    for (let i = 0; i < anchors.length - 1; i++) {
+      const a = anchors[i], b = anchors[i + 1];
+      if (p < b.top) {
+        const t = ease((p - a.top) / (b.top - a.top));
+        return {x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, s: a.s + (b.s - a.s) * t, r: a.r + (b.r - a.r) * t};
+      }
+    }
+    return anchors[anchors.length - 1];
+  }
+
+  // pointer parallax
+  const ptr = {x: 0, y: 0, tx: 0, ty: 0};
+  addEventListener('pointermove', e => { ptr.tx = e.clientX / innerWidth - .5; ptr.ty = e.clientY / innerHeight - .5; }, {passive: true});
+
+  // role tab nudges the ring
+  let roleSpin = 0, roleSpinT = 0;
+  addEventListener('role', e => { roleSpinT += Math.PI * 2; });
+
+  // Title avoidance: the road above gives the intended spot; this nudges the mark to the nearest
+  // free side whenever it would cover a heading, lede or section label (measured as tight text boxes).
+  const guard = [...document.querySelectorAll('.hero h1, .hero .tagline, .hero .lede, .live, .sec-head h2, .sec-head > p, .sec-head .idx, #scam')];
+  const rng = document.createRange();
+  const avoid = {dx: 0, dy: 0, s: 1};
+  function steer(cx, cy, r){
+    const W = innerWidth, Hh = innerHeight, M = small() ? 14 : 30, rects = [];
+    for (const el of guard) {
+      rng.selectNodeContents(el);
+      const b = rng.getBoundingClientRect();
+      if (!b.width || b.bottom < -r - M || b.top > Hh + r + M) continue;
+      rects.push(b);
+    }
+    const off = (x, y) => Math.max(0, r * .35 - x) + Math.max(0, x - (W - r * .35)) + Math.max(0, r * .2 - y) + Math.max(0, y - (Hh - r * .2));
+    let dx = 0, dy = 0;
+    for (let it = 0; it < 5; it++) {
+      let hit = false;
+      for (const b of rects) {
+        const x = cx + dx, y = cy + dy;
+        const L = b.left - M, R = b.right + M, T = b.top - M, B = b.bottom + M;
+        const qx = Math.max(L, Math.min(x, R)), qy = Math.max(T, Math.min(y, B));
+        if (Math.hypot(x - qx, y - qy) >= r) continue;
+        hit = true;
+        const opts = [[L - r - x, 0], [R + r - x, 0], [0, T - r - y], [0, B + r - y]]
+          .map(o => ({o, c: Math.hypot(o[0], o[1]) * (o[1] ? 1.25 : 1) + off(x + o[0], y + o[1]) * 3}));
+        opts.sort((a, b) => a.c - b.c);
+        dx += opts[0].o[0]; dy += opts[0].o[1];
+      }
+      if (!hit) break;
+    }
+    // if the only free spot is far away or off-screen, shrink a little instead of fleeing
+    const push = Math.hypot(dx, dy), out = off(cx + dx, cy + dy);
+    avoid.s = Math.max(.62, Math.min(1, 1 - Math.max(0, push / r - 1.1) * .22 - out / r * .35));
+    avoid.dx = dx; avoid.dy = dy;
+  }
+  let fcount = 0;
+
+  const cur = {x: 0, y: 0, s: 1, r: 0};
+  let first = true, last = performance.now(), time = 0, visible = true;
+  document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible) { last = performance.now(); requestAnimationFrame(frame); } });
+
+  function frame(now){
+    if (!visible) return;
+    const dt = Math.min((now - last) / 1000, .05); last = now; time += reduce ? 0 : dt;
+    const t = target();
+    const mobile = small();
+    let tx = t.x * (mobile ? .84 : 1) * halfW, ty = t.y * (mobile ? .55 : 1) * halfH;
+    let ts = t.s * (mobile ? .62 : 1) * Math.min(1, halfW / 3.2 + .35);
+    const ppw = innerHeight / (2 * halfH); // screen px per world unit at the mark's depth
+    if (first || ++fcount % 2 === 0) steer(innerWidth / 2 + tx * ppw, innerHeight / 2 - ty * ppw, 1.55 * ts * ppw + 6);
+    tx += avoid.dx / ppw; ty -= avoid.dy / ppw; ts *= avoid.s;
+    const k = first ? 1 : 1 - Math.exp(-dt * 3.2);
+    cur.x += (tx - cur.x) * k; cur.y += (ty - cur.y) * k; cur.s += (ts - cur.s) * k; cur.r += (t.r - cur.r) * k;
+    first = false;
+    ptr.x += (ptr.tx - ptr.x) * .05; ptr.y += (ptr.ty - ptr.y) * .05;
+    roleSpin += (roleSpinT - roleSpin) * (1 - Math.exp(-dt * 4));
+
+    rig.position.set(cur.x + ptr.x * .35, cur.y - ptr.y * .25 + Math.sin(time * .8) * .08, 0);
+    rig.scale.setScalar(cur.s);
+    mark.rotation.set(-.2 + ptr.y * .4 + Math.sin(time * .5) * .07, cur.r * Math.PI * 2 + Math.sin(time * .37) * .38 + ptr.x * .6 + roleSpin, Math.sin(time * .29) * .05);
+    bubbles.forEach((b, i) => {
+      const u = b.userData, a = u.a + time * u.sp + cur.r * .6;
+      b.position.set(Math.cos(a) * u.d, Math.sin(a * 1.3) * .5 + u.tilt * .6, Math.sin(a) * u.d * .6);
+      b.rotation.set(u.spin + time * .4, u.spin * .7 + time * .3, 0);
+    });
+    bg.position.x = -cur.x * .08; bg.position.y = -scrollY * .0004;
+    bgMat.uniforms.off.value.set(cur.x * 3, -scrollY * .35);
+
+    renderer.render(scene, camera);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

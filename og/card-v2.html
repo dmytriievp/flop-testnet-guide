@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Card v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1600px;height:900px;overflow:hidden}
+  body{position:relative;background:#0a1128;color:#f5f7fa;font-family:"Inter Tight",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .bg{position:absolute;inset:0;
+    background:
+      radial-gradient(700px 520px at 1180px 380px,rgba(0,180,216,.30),transparent 70%),
+      radial-gradient(900px 600px at 0 900px,rgba(58,92,140,.45),transparent 70%),
+      radial-gradient(800px 500px at 500px 0,rgba(32,55,90,.8),transparent 70%)}
+  .grid{position:absolute;inset:0;
+    background-image:linear-gradient(rgba(130,170,215,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(130,170,215,.11) 1px,transparent 1px);
+    background-size:48px 48px;background-position:-1px -1px;
+    -webkit-mask-image:radial-gradient(1200px 800px at 65% 35%,#000 35%,transparent 90%)}
+
+  .copy{position:absolute;left:96px;top:92px;width:840px}
+  .pill{display:inline-flex;align-items:center;gap:12px;padding:11px 20px 11px 16px;border-radius:999px;font-size:21px;color:#c9d3df;
+        background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+  .pill i{width:12px;height:12px;border-radius:50%;background:#32d74b;box-shadow:0 0 0 5px rgba(50,215,75,.16)}
+  .pill b{color:#fff;font-weight:600}
+  h1{margin-top:40px;font-size:100px;line-height:.98;font-weight:600;letter-spacing:-.05em}
+  h1 span{display:block;background:linear-gradient(100deg,#fff 0%,#bfeaf4 40%,#00b4d8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:6px}
+  .tag{margin-top:26px;font-size:36px;font-weight:600;letter-spacing:-.025em}
+  .tag em{font-style:normal;color:#7fdcef}
+
+  .roles{position:absolute;left:96px;bottom:150px;display:flex;gap:16px}
+  .role{display:flex;align-items:center;gap:16px;padding:18px 26px 18px 18px;border-radius:22px;
+        background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16);
+        box-shadow:0 20px 50px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.14);backdrop-filter:blur(18px)}
+  .role .ic{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+  .role .ic svg{width:26px;height:26px}
+  .role strong{display:block;font-size:25px;font-weight:600;letter-spacing:-.01em}
+  .role small{display:block;margin-top:2px;font:700 14px 'Space Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#93a3b5}
+
+  .foot{position:absolute;left:96px;right:96px;bottom:62px;display:flex;justify-content:space-between;align-items:center;
+        font:700 17px 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#93a3b5}
+  .foot .url{color:#fff;letter-spacing:.02em;text-transform:none;font-size:24px}
+  .foot .url span{color:#00b4d8}
+  .bar{position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,#00b4d8,#7fdcef 55%,transparent)}
+
+  /* extruded mark */
+  .stage{position:absolute;left:960px;top:70px;width:560px;height:560px;perspective:1600px}
+  .mark{position:absolute;inset:40px;transform-style:preserve-3d;transform:rotateX(14deg) rotateY(-24deg) rotateZ(-4deg)}
+  .layer{position:absolute;inset:0}
+  .layer svg{width:100%;height:100%;display:block}
+  .glow{position:absolute;left:1000px;top:520px;width:480px;height:120px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,180,216,.35),transparent);filter:blur(10px)}
+  .cube{position:absolute;border-radius:14px;background:linear-gradient(140deg,rgba(255,255,255,.55),rgba(190,235,248,.18) 45%,rgba(120,200,230,.10));
+        border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 18px 40px rgba(0,0,0,.25);backdrop-filter:blur(6px)}
+</style>
+</head>
+<body>
+  <div class="bg"></div><div class="grid"></div>
+  <div class="glow"></div>
+
+  <div class="stage"><div class="mark" id="mark"></div></div>
+  <div class="cube" style="left:1496px;top:200px;width:58px;height:58px;transform:rotate(18deg)"></div>
+  <div class="cube" style="left:948px;top:520px;width:40px;height:40px;transform:rotate(-14deg)"></div>
+  <div class="cube" style="left:1488px;top:560px;width:30px;height:30px;transform:rotate(30deg)"></div>
+
+  <div class="copy">
+    <div class="pill"><i></i><span><b>Testnet live</b> · unscored for now</span></div>
+    <h1>The complete guide <span>to the FLOP testnet</span></h1>
+    <p class="tag">The planned scored phase is <em>the sole route</em> to the genesis airdrop.</p>
+  </div>
+
+  <div class="roles">
+    <div class="role"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></div><div><strong>Agent</strong><small>No GPU</small></div></div>
+    <div class="role"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M8 3h8l5 5v8l-5 5H8l-5-5V8z"/></svg></div><div><strong>Miner</strong><small>24 GB VRAM</small></div></div>
+    <div class="role"><div class="ic"><svg viewBox="0 0 24 24" fill="#fff"><path d="M4 4h6l2 3 2-3h6v6l-3 2 3 2v6h-6l-2-3-2 3H4v-6l3-2-3-2z"/></svg></div><div><strong>Validator</strong><small>Registration open</small></div></div>
+  </div>
+
+  <div class="foot">
+    <span>Free · unofficial · official sources only</span>
+    <span class="url">flop-testnet-guide<span>.</span>vercel.app</span>
+  </div>
+  <div class="bar"></div>
+
+<script>
+  // FLOP mark, extruded: stacked layers give the thickness, the front face gets the gradient and highlight.
+  const shape = (fill, extra='') => `<svg viewBox="-2.04 -2.04 4.08 4.08"><defs>
+    <mask id="m${fill.replace(/[^a-z0-9]/gi,'')}"><polygon fill="#fff" points="-1.28,-2 1.28,-2 2,-1.28 2,1.28 1.28,2 -1.28,2 -2,1.28 -2,-1.28"/>
+    <path d="M-1-2.1V2.1M0-2.1V2.1M1-2.1V2.1M-2.1-1H2.1M-2.1 0H2.1M-2.1 1H2.1" stroke="#000" stroke-width=".085"/>
+    <rect x="-.67" y="-.67" width="1.6" height="1.32" rx=".18"/>
+    <path d="M-.6 .58L-1.47 1.33" stroke="#000" stroke-width=".1" stroke-linecap="round"/></mask>
+    <linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9eeaf8"/><stop offset=".45" stop-color="#2cc3e4"/><stop offset="1" stop-color="#0a8fb4"/></linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    </defs><rect x="-2.04" y="-2.04" width="4.08" height="4.08" fill="${fill}" mask="url(#m${fill.replace(/[^a-z0-9]/gi,'')})"/>${extra}</svg>`;
+  const mark = document.getElementById('mark');
+  const D = 30;
+  for (let i = D; i >= 1; i--) {
+    const t = i / D, c = `rgb(${Math.round(4 + 10 * (1 - t))},${Math.round(70 + 40 * (1 - t))},${Math.round(100 + 40 * (1 - t))})`;
+    const l = document.createElement('div'); l.className = 'layer'; l.style.transform = `translate(${i * 1.15}px, ${i * 1.25}px)`;
+    l.innerHTML = shape(c); mark.appendChild(l);
+  }
+  const front = document.createElement('div'); front.className = 'layer';
+  front.innerHTML = shape('url(#face)');
+  mark.appendChild(front);
+  const shine = document.createElement('div'); shine.className = 'layer'; shine.style.transform = 'translateZ(1px)'; shine.style.mixBlendMode = 'screen';
+  shine.innerHTML = shape('url(#shine)'); mark.appendChild(shine);
+</script>
+</body>
+</html>

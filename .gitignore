@@ -1,0 +1,15 @@
+# Public repo: site source only. Everything else stays local.
+/*
+!/.gitignore
+!/README.md
+!/build.py
+!/guide.template.html
+!/FLOP-agent-runbook.md
+!/FLOP-miner-runbook.md
+!/FLOP-validator-runbook.md
+!/og/
+!/icons/
+!/deploy/
+deploy/.env*
+deploy/.vercel
+.DS_Store

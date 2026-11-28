@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OG card</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1200px;height:630px;overflow:hidden}
+  body{
+    background:#0A1128;color:#F5F7FA;font-family:Inter,system-ui,sans-serif;position:relative;
+    background-image:
+      radial-gradient(ellipse 700px 420px at 92% 8%, rgba(0,180,216,.20), transparent 70%),
+      linear-gradient(rgba(35,42,62,.55) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(35,42,62,.55) 1px, transparent 1px);
+    background-size:auto,32px 32px,32px 32px;
+  }
+  .frame{position:absolute;inset:56px 72px;display:flex;flex-direction:column}
+  .top{display:flex;justify-content:space-between;align-items:center}
+  .brand{font:700 26px 'Space Mono',monospace;letter-spacing:-.01em}
+  .brand span{color:#00B4D8}
+  .tag{font:700 15px 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#A1A7AE;
+       border:1px solid #232A3E;border-radius:6px;padding:8px 14px;background:rgba(21,29,50,.8)}
+  h1{margin-top:64px;font:700 72px/1.08 'Space Mono',monospace;letter-spacing:-.03em;max-width:none}
+  h1 em{font-style:normal;color:#00B4D8}
+  .sub{margin-top:24px;font-size:27px;line-height:1.4;color:#A1A7AE;max-width:44ch}
+  .bottom{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end}
+  .roles{display:flex;gap:12px}
+  .roles span{font:700 18px 'Space Mono',monospace;letter-spacing:.06em;text-transform:uppercase;
+              border:1px solid #232A3E;background:#151D32;border-radius:8px;padding:12px 18px}
+  .roles span b{color:#00B4D8;margin-right:8px}
+  .url{font:400 20px 'Space Mono',monospace;color:#A1A7AE;text-align:right;line-height:1.5}
+  .url strong{display:block;color:#F5F7FA;font-weight:700}
+  .bar{position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,#00B4D8,#3DC5E0 60%,transparent)}
+</style>
+</head>
+<body>
+  <div class="frame">
+    <div class="top">
+      <div class="brand">flop<span>/</span>testnet-guide</div>
+      <div class="tag">Free · unofficial guide</div>
+    </div>
+    <h1>The airdrop is<br><em>earned on testnet.</em></h1>
+    <p class="sub">What each role needs, the setup steps, and what earns versus what earns nothing.</p>
+    <div class="bottom">
+      <div class="roles"><span><b>01</b>Agent</span><span><b>02</b>Miner</span><span><b>03</b>Validator</span></div>
+      <div class="url">Official sources only<strong>flop-testnet-guide.vercel.app</strong></div>
+    </div>
+  </div>
+  <div class="bar"></div>
+</body>
+</html>

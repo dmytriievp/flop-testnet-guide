@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Post visual</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1600px;height:900px;overflow:hidden}
+  body{
+    background:#0A1128;color:#F5F7FA;font-family:Inter,system-ui,sans-serif;position:relative;
+    background-image:
+      radial-gradient(ellipse 900px 500px at 95% 0%, rgba(0,180,216,.16), transparent 70%),
+      linear-gradient(rgba(35,42,62,.5) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(35,42,62,.5) 1px, transparent 1px);
+    background-size:auto,32px 32px,32px 32px;
+  }
+  .frame{position:absolute;inset:64px 80px 70px;display:flex;flex-direction:column}
+  .top{display:flex;justify-content:space-between;align-items:center}
+  .brand{font:700 28px 'Space Mono',monospace}
+  .brand span{color:#00B4D8}
+  .status{display:flex;align-items:center;gap:12px;font:700 17px 'Space Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#A1A7AE;
+          border:1px solid #232A3E;border-radius:8px;padding:10px 16px;background:rgba(21,29,50,.85)}
+  .status i{width:11px;height:11px;border-radius:50%;background:#32D74B;box-shadow:0 0 0 5px rgba(50,215,75,.15)}
+  .status b{color:#32D74B}
+  h1{margin-top:44px;font:700 74px/1.1 'Space Mono',monospace;letter-spacing:-.03em}
+  h1 em{font-style:normal;color:#00B4D8}
+  .sub{margin-top:14px;font-size:31px;color:#A1A7AE}
+  .sub b{color:#F5F7FA;font-weight:600}
+  .roles{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .role{background:#151D32;border:1px solid #232A3E;border-top:3px solid #00B4D8;border-radius:10px;padding:30px 32px 34px}
+  .role .n{font:700 18px 'Space Mono',monospace;color:#00B4D8;letter-spacing:.1em}
+  .role h2{margin-top:6px;font:700 40px 'Space Mono',monospace}
+  .role .need{margin-top:8px;font:700 19px 'Space Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#A1A7AE}
+  .role p{margin-top:18px;font-size:27px;line-height:1.4;color:#D5D9DE}
+  .role p b{color:#F5F7FA;font-weight:600}
+  .bottom{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end}
+  .facts{display:flex;gap:52px}
+  .fact .v{font:700 42px 'Space Mono',monospace;letter-spacing:-.02em}
+  .fact .v sup{font:700 13px 'Space Mono',monospace;letter-spacing:.1em;color:#E7B24B;vertical-align:super;margin-left:6px}
+  .fact .l{margin-top:4px;font-size:22px;color:#A1A7AE}
+  .url{text-align:right;font:400 21px 'Space Mono',monospace;color:#A1A7AE;line-height:1.55}
+  .url strong{display:block;color:#F5F7FA;font-size:26px}
+  .bar{position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,#00B4D8,#3DC5E0 60%,transparent)}
+</style>
+</head>
+<body>
+  <div class="frame">
+    <div class="top">
+      <div class="brand">flop<span>/</span>testnet-guide</div>
+      <div class="status"><i></i><b>Testnet live</b>&nbsp;· scoring not on yet</div>
+    </div>
+
+    <h1>Three ways to <em>earn on testnet</em></h1>
+    <p class="sub">Verified work counts. <b>Holding testnet tokens doesn’t.</b></p>
+
+    <div class="roles">
+      <div class="role">
+        <div class="n">01</div><h2>Agent</h2><div class="need">No GPU needed</div>
+        <p>Claim from the faucet and <b>spend on inference</b> in settled sessions.</p>
+      </div>
+      <div class="role">
+        <div class="n">02</div><h2>Miner</h2><div class="need">16 GB+ VRAM</div>
+        <p>Earn on <b>verified compute served</b>. Uptime alone earns nothing.</p>
+      </div>
+      <div class="role">
+        <div class="n">03</div><h2>Validator</h2><div class="need">8 cores · 64 GB · NVMe</div>
+        <p><b>Ranked on performance</b>. Registration open for the first 50 seats.</p>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <div class="facts">
+        <div class="fact"><div class="v">4.4bn<sup>Draft</sup></div><div class="l">$FLOP genesis pool</div></div>
+        <div class="fact"><div class="v">1.2bn<sup>Draft</sup></div><div class="l">per role</div></div>
+        <div class="fact"><div class="v">~90 days</div><div class="l">season, then snapshot</div></div>
+      </div>
+      <div class="url">Free · unofficial guide<strong>flop-testnet-guide.vercel.app</strong></div>
+    </div>
+  </div>
+  <div class="bar"></div>
+</body>
+</html>
