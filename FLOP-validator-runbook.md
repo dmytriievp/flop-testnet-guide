@@ -7,7 +7,7 @@ This runbook is for Claude Code or any coding agent with SSH access to your serv
 
 > Written 23 Nov 2026 from the official docs (docs.flop.network/docs/run-validator, validator FAQ updated 18 Nov).
 > Updated 25 Nov 2026 from the Testnet opening FAQ and the validator prep kit (docs.flop.network/testnet-validator-prep).
-> **Testnet status (25 Nov 2026):** live since 13:56 CET, very early and **unscored**. Earning starts only at a publicly announced finalized activation block after a tested runtime upgrade. No block or date is announced yet. Activity before it earns zero, with no backfill. Voucher trading and orders are disabled.
+> **Testnet status (30 Nov 2026):** live since 24 Nov. **Vouchers went live on 30 Nov** (https://x.com/flop_labs/status/2127304220538003732) for miners and agents, from block 448,897. **Validators earn no vouchers**: their airdrop is a fixed grant per seat. FLOP counted 44 validators on 30 Nov and says a validator traffic fix, so more can join, is next (https://x.com/flop_labs/status/2127331139803381799).
 > Updated 27 Nov 2026: the Testnet host check is open and the kit is in the FLOP Testnet v0.1.0-early.1 release (https://github.com/flop-labs/network/releases/tag/testnet/v0.1.0-early.1), with SHA-256 files but **no signatures yet** (https://x.com/flop_labs/status/2126216024689393846).
 > Six founding validators completed the genesis ceremony; new validators join through the later admission process, one seat at a time. Don't generate session keys or sign anything until your seat is confirmed.
 
@@ -16,7 +16,7 @@ This runbook is for Claude Code or any coding agent with SSH access to your serv
 - **Hardware** (prep kit sizing reference): 8 physical cores at 3.4 GHz or faster, 32 GB ECC RAM (64 GB recommended), 4 TB enterprise NVMe, 1 Gbps symmetric bandwidth. flop.finance/testnet lists 64 GB RAM, 4 TB NVMe (2 TB minimum) and 1 Gbps redundant; both can change. Record the capacity you actually have.
 - **Software:** Linux amd64 with Node.js 24+, Docker Engine 28+, Docker Compose and `flock`, plus `curl`, `jq` and `pnpm` at the versions the package pins.
 - **Ports:** public TCP 30333 (P2P) and filtered DA on 7001, unless the reviewed release says otherwise. Keep node RPC 9944, metrics 9615 and raw DA 7000 private.
-- **Stake:** 1,200,000 FLOP floor, self-funded or sponsored after review. On 27 Nov the testnet faucet showed automatic validator sponsorship as full (ten sponsored). Check https://faucet.flop.network/limits.
+- **Stake:** 1,200,000 FLOP floor, self-funded or sponsored after review. On 30 Nov the testnet faucet showed automatic validator sponsorship as full (46 sponsored). Check https://faucet.flop.network/limits.
 - **Slot limit:** at most five validator slots per operating entity (self-declared, not enforced yet).
 
 ## Register for the first 50 testnet seats (do this now)
@@ -32,7 +32,7 @@ Validator registration is open for the first 50 seats. Target after that: 25% da
 - The score covers uptime, block production, accuracy, latency and **geographic spread**. Distinct hosting providers and regions count, so pick a region and provider unlike everyone else's.
 - The weights are not yet published.
 - The top 1,000 each get a fixed 1,200,000 $FLOP seat at genesis (provisional).
-- **Grace period:** per the 23 Nov announcement, there's a 14-day grace period, the mainnet ranking only starts counting after it, and seats open in daily batches. @flop_labs repeated the two-week grace period on 25 Nov (https://x.com/flop_labs/status/2125431785266073740): nothing is scored yet, and miner and agent work counts from the voucher start block, to be announced.
+- **Grace period:** per the 23 Nov announcement, there's a 14-day grace period, the mainnet ranking only starts counting after it, and seats open in daily batches. @flop_labs repeated the two-week grace period on 25 Nov (https://x.com/flop_labs/status/2125431785266073740): miner and agent vouchers count from block 448,897 (30 Nov). Validators earn no vouchers; their airdrop is the fixed grant per seat.
 
 ## Rules for the agent
 
@@ -56,7 +56,7 @@ Validator registration is open for the first 50 seats. Target after that: 25% da
 
 > **Devnet note:** devnet validators are currently admitted with administrator help (`pnpm onboard prepare` → `join` → `verify`, via an operations contact or public issue #10). That route is optional, earns nothing and doesn't carry over.
 
-## Phase 2: Testnet (live since 24 Nov 2026, unscored)
+## Phase 2: Testnet (live since 24 Nov 2026, vouchers since 30 Nov)
 
 1. **Published testnet values:**
 

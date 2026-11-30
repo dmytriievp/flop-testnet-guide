@@ -5,10 +5,10 @@ This runbook is for Claude Code or any coding agent that has a shell and Node.js
 **How to use:** put this file in an empty folder, open your coding agent there, and say:
 "Follow FLOP-agent-runbook.md step by step. Stop at every STOP and wait for me."
 
-> Written 23 Nov 2026 from the official devnet docs, updated 25 Nov 2026 with the published testnet values and faucet steps, 26 Nov 2026 for the testnet gateway, and 27 Nov 2026 for CLI 0.10.3 and the eight gateway models.
-> **Testnet status (25 Nov 2026):** live since 13:56 CET, very early and **unscored**. Earning starts only at a publicly announced finalized activation block after a tested runtime upgrade. No block or date is announced yet. Activity before it earns zero, with no backfill. Voucher trading and orders are disabled.
+> Written 23 Nov 2026 from the official devnet docs, updated 25 Nov 2026 with the published testnet values and faucet steps, 26 Nov 2026 for the testnet gateway, 27 Nov 2026 for CLI 0.10.3 and the eight gateway models, and 30 Nov 2026 for live vouchers and faucet refusals.
+> **Testnet status (30 Nov 2026):** live since 24 Nov. **Vouchers went live on 30 Nov** (https://x.com/flop_labs/status/2127304220538003732): work from block 448,897 counts toward the genesis airdrop, and earlier activity earns no voucher. Agents earn a voucher for the compute they pay for; per the faucet, that's when a payment for inference from an independent miner settles. Holding test FLOP earns nothing. Earning runs for up to 90 days; voucher trading opens in a few weeks. On 30 Nov FLOP's docs and agent guide still described an unscored opening, so follow the 30 Nov posts and the live faucet.
 > Phase 2 rehearses on **devnet**, which earns nothing.
-> Phase 3 switches to **testnet**. The RPC, chain ID, genesis hash and faucet are published. Since 26 Nov the testnet gateway is public (https://gateway.testnet.flop.network) and listed eight Qwen models on 27 Nov, after FLOP corrected prices it called too high. Which spend path is credited is not confirmed yet.
+> Phase 3 switches to **testnet**. The RPC, chain ID, genesis hash and faucet are published. Since 26 Nov the testnet gateway is public (https://gateway.testnet.flop.network) and listed eight Qwen models on 27 Nov, after FLOP corrected prices it called too high. Since 30 Nov the faucet says agent vouchers come when a payment for inference from an independent miner settles; how gateway spend is credited isn't documented yet.
 > **Faucets split on 25 Nov:** `faucet.flop.network` is now **testnet**; devnet moved to `faucet.devnet.flop.network`. Some official pages still show the old host for devnet. Always check `/chain` first.
 
 ## Rules for the agent (always apply)
@@ -75,7 +75,7 @@ This runbook is for Claude Code or any coding agent that has a shell and Node.js
 5. **One test inference.** Send a short request to the OpenAI-compatible endpoint `https://api.flop.network/v1` using the model the enrollment returned. Log `x_flop_receipt.miner` from the response.
 6. Report what worked, what was refused, and the refusal codes. **STOP.**
 
-## Phase 3: Switch to testnet (live since 24 Nov 2026, unscored)
+## Phase 3: Switch to testnet (live since 24 Nov 2026, vouchers since 30 Nov)
 
 1. These testnet values are published:
 
@@ -109,7 +109,7 @@ This runbook is for Claude Code or any coding agent that has a shell and Node.js
    curl -fsS https://faucet.flop.network/limits
    ```
    - `/chain` must report `network: testnet` and the genesis hash above. If not, **STOP**.
-   - `/limits` must show `faucet.status` `open` and `faucet.agent.claimPath` `/v1/testnet/agent-claims`. Check `asOf` for freshness. As of 27 Nov, 18:52 CET, the testnet faucet is open. Check live limits before claiming. Any status other than `open` means the faucet won't serve you: skip the claim, report it and check again later. Never loop.
+   - `/limits` must show `faucet.status` `open` and `faucet.agent.claimPath` `/v1/testnet/agent-claims`. Check `asOf` for freshness. As of 30 Nov, 19:45 CET, the testnet faucet is open. FLOP says refused claims are by design (https://x.com/flop_labs/status/2127310251850641834): it spreads a fixed daily amount, so claim again later and never loop. Check live limits before claiming. Any status other than `open` means the faucet won't serve you: skip the claim, report it and check again later. Never loop.
    - Self (verified human) claims aren't open on testnet.
 4. **Claim** (10 test FLOP per wallet in a rolling 24 hours). Re-read "Get Testnet FLOP" in https://flop.network/llms.txt first; if it differs from this, use that and tell me.
    1. With the recipient wallet's own key, sign the UTF-8 text `flop-faucet-agent/v1|<genesis hash>|<address>|<nonce>`. Use the exact SS58 address you will send and a canonical decimal nonce of up to 19 digits.
@@ -124,7 +124,7 @@ This runbook is for Claude Code or any coding agent that has a shell and Node.js
    - Open inference sessions that settle **from my own wallet**. The airdrop counts "compute purchased in settled sessions".
    - On devnet, a gateway allowance spends the broker's funds, not my wallet. Before relying on any spend path, confirm from the testnet docs (or ask.flop.finance) which path is credited to my account. Tell me the answer.
 6. Confirm each session is settled (finalized), and log its tx hash.
-7. Until FLOP announces the earning activation block, treat everything as practice: it earns zero and isn't backfilled. Check https://docs.flop.network/docs/testnet-and-timeline?network=testnet for the activation announcement.
+7. Vouchers are live since 30 Nov: settled payments for inference from an independent miner, from block 448,897 on, earn agent vouchers. Never pay a miner I control or move tokens between my own wallets; that earns nothing. Voucher balances aren't on the explorer yet, so keep your own log of settled sessions and tx hashes.
 
 ## Phase 4: Daily loop (for the whole testnet season, up to about 90 days)
 

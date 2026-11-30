@@ -6,14 +6,14 @@ This runbook is for Claude Code or any coding agent with SSH access to your GPU 
 "Follow FLOP-miner-runbook.md. Keep secrets on the host. Stop at every STOP."
 
 > Written 23 Nov 2026 from the official devnet docs (docs.flop.network/docs/run-miner, updated 12 Nov).
-> Updated 25 Nov 2026 with the published testnet values, 26 Nov 2026 for the testnet miner pack, and 27 Nov 2026 for outside-miner onboarding and the testnet skill. Devnet earns nothing, and nothing carries over to testnet.
-> **Testnet status (25 Nov 2026):** live since 13:56 CET, very early and **unscored**. Earning starts only at a publicly announced finalized activation block after a tested runtime upgrade. No block or date is announced yet. Activity before it earns zero, with no backfill. Voucher trading and orders are disabled.
-> **Testnet miner onboarding opened 26 Nov** (https://x.com/flop_labs/status/2126001291466043715). The testnet pack is published at https://flop.network/releases/cli/miner-pack-testnet-20261126/README.md and is **not signed**: its only integrity check is the SHA-256 in the docs (https://docs.flop.network/docs/run-miner?network=testnet). The devnet installer targets devnet.
+> Updated 25 Nov 2026 with the published testnet values, 26 Nov 2026 for the testnet miner pack, 27 Nov 2026 for outside-miner onboarding and the testnet skill, and 30 Nov 2026 for live vouchers and the 28 Nov pack. Devnet earns nothing, and nothing carries over to testnet.
+> **Testnet status (30 Nov 2026):** live since 24 Nov. **Vouchers went live on 30 Nov** (https://x.com/flop_labs/status/2127304220538003732): work from block 448,897 counts toward the genesis airdrop, and earlier work earns no voucher. Miners earn two vouchers, one for block rewards and one for inference served. Inference vouchers are minting; block reward vouchers first mint on the morning of 1 Dec (SGT). Miner payouts reach every credited miner (https://x.com/flop_labs/status/2127331139803381799). Voucher trading opens in a few weeks.
+> **Testnet miner onboarding opened 26 Nov** (https://x.com/flop_labs/status/2126001291466043715). The testnet pack is published at https://flop.network/releases/cli/miner-pack-testnet-20261128/README.md and is **not signed**: its only integrity check is the SHA-256 in the docs (https://docs.flop.network/docs/testnet-and-timeline?network=testnet). The 28 Nov pack replaced the 26 Nov one in FLOP's FAQ; the testnet skill still pointed at the 26 Nov pack on 30 Nov. The devnet installer targets devnet.
 > **Faucets split on 25 Nov:** `faucet.flop.network` is now **testnet**; devnet moved to `faucet.devnet.flop.network`. The devnet run-miner doc still shows the old host, and the 10 Nov pack predates the move.
 
 ## What you need
 
-- **GPU:** one NVIDIA GPU with **at least 23,774 MiB** as `nvidia-smi --query-gpu=memory.total --format=csv` reports it. The 26 Nov pack serves Qwen3-8B, and a 16 GB or 20 GB card cannot load it (flop.finance/testnet still lists 16 GB+, provisional). The model you serve has to be in demand: hardware serving a model nobody requests earns nothing.
+- **GPU:** one NVIDIA GPU with **at least 23,774 MiB** as `nvidia-smi --query-gpu=memory.total --format=csv` reports it. The 28 Nov pack serves Qwen3-8B, and a 16 GB or 20 GB card cannot load it (flop.finance/testnet still lists 16 GB+, provisional). The model you serve has to be in demand: hardware serving a model nobody requests earns nothing.
 - **Host:** Ubuntu 22.04 or 24.04 with Docker, the Compose plugin and the NVIDIA Container Toolkit (`docker info | grep -i nvidia` must print something), plus `jq`, `curl` and `openssl`.
 - **Public access:** a stable DNS name pointing to the host, with inbound ports 80 and 443 open. The pack's Caddy sidecar uses them to get a TLS certificate. Open nothing else.
 - **Disk:** enough persistent disk for the model checkpoint and the worker volumes.
@@ -77,7 +77,7 @@ Report the GPU model, VRAM, driver and Docker GPU visibility. **STOP.**
 
    As of 12 Nov, paid devnet sessions were not open yet. **STOP.**
 
-## Phase 3: Testnet (live since 24 Nov 2026, unscored)
+## Phase 3: Testnet (live since 24 Nov 2026, vouchers since 30 Nov)
 
 1. **Published testnet values:**
 
@@ -97,18 +97,18 @@ Report the GPU model, VRAM, driver and Docker GPU visibility. **STOP.**
    ```
    The result must equal the genesis hash above. If not, **STOP**.
 
-2. **Download and verify the testnet pack** (published 26 Nov, not signed). Re-read https://docs.flop.network/docs/run-miner?network=testnet first: if its checksum differs from this, use the page and tell me.
+2. **Download and verify the testnet pack** (published 28 Nov, not signed). Re-read https://docs.flop.network/docs/testnet-and-timeline?network=testnet first: if its pack or checksum differs from this, use the page and tell me.
    ```bash
-   B=https://flop.network/releases/cli/miner-pack-testnet-20261126
-   curl -fLO "$B/flop-miner-pack-testnet-20261126.tar.gz" && curl -fLO "$B/README.md"
-   echo "2d9a2046286fe84ad75f33cb1a9586c8c1977efec7c50e3a9a31aa7167e41b8b  flop-miner-pack-testnet-20261126.tar.gz" | sha256sum -c -
+   B=https://flop.network/releases/cli/miner-pack-testnet-20261128
+   curl -fLO "$B/flop-miner-pack-testnet-20261128.tar.gz" && curl -fLO "$B/README.md"
+   echo "c9e65333869be734290b843a5acf59392472e367da64516fbec5db9ae4120a68  flop-miner-pack-testnet-20261128.tar.gz" | sha256sum -c -
    ```
    If the checksum fails, **STOP**. Read the pack's `README.md` in full and tell me where it differs from the steps below.
 3. **Check the GPU fits** before any sponsorship: `nvidia-smi --query-gpu=memory.total --format=csv` must show at least 23,774 MiB. Stake posted for a host that can't load the model is wasted. **STOP** if it doesn't fit.
 4. **Create a fresh testnet miner account** offline with the pack's CLI image (README step 1), in `/opt/flop-miner`, separate from any devnet data. Devnet registration, stake, sponsorship, calibration and work history don't carry over. Never print or send `miner-key.json`, the `signer` file or the phrase. Show me only the address. **STOP.**
-5. **Sponsorship** (README step 2). Run it only when the host can start serving right away: an automatically sponsored miner that hasn't calibrated within 12 hours can have its stake unbonded. First read https://faucet.flop.network/limits: `sponsor.miner.status` must be `open` (on 27 Nov it read `automatic_full` at 18:52 CET and `open` again by 19:00; if it isn't `open`, STOP and report, and don't post your own stake without asking me). Show me the status, then run `./sponsor.sh` once. Don't run `miner register` yourself. On a refusal, follow `reason`, `action` and `retryAfterSeconds`; never loop. **STOP** and report.
+5. **Sponsorship** (README step 2). Run it only when the host can start serving right away: an automatically sponsored miner that hasn't calibrated within the grace period can have its stake unbonded. Read `sponsor.miner.automatic.graceHours` in the limits: it was 4 on 30 Nov, while the pack README still says 12. First read https://faucet.flop.network/limits: `sponsor.miner.status` must be `open` (on 30 Nov at 19:45 CET it read `automatic_full`; it has switched between full and open before. If it isn't `open`, STOP and report, and don't post your own stake without asking me). Show me the status, then run `./sponsor.sh` once. Don't run `miner register` yourself. On a refusal, follow `reason`, `action` and `retryAfterSeconds`; never loop. **STOP** and report.
 6. **Model, settings, start** (README step 3): `fetch-model.sh` for Qwen3-8B, `./decode-policy.sh miner.env`, then Compose. The worker calibrates by itself. `curl https://<NAME>/session/info` must print 401. Run `sudo ./self-check.sh` and report. Images use the moving `:stable` tag, so record the resolved image digests.
-7. **Keep it serving 24/7.** Only verified inference counts, measured in FLOPs. Uptime alone earns nothing, and nothing counts before the announced activation block.
+7. **Keep it serving 24/7.** Since 30 Nov (from block 448,897) the miner earns two vouchers: inference served and block rewards. Only verified inference counts, measured in FLOPs. Uptime alone earns nothing.
 8. **Log the daily numbers:** sessions served, verified FLOPs, and any challenges or faults.
 
 > **Admission (open conflict):** flop.finance/testnet says a sponsored testnet miner place needs attested hardware, or admission from the application list. On 21 Nov @flop_labs replied that the "register interest" form is not an application that grants anything and that miner slots are not capped, with some throttling to onboard (https://x.com/flop_labs/status/2124143145541873863). On 26 Nov FLOP opened onboarding and the pack sponsors automatically within limits. On 27 Nov FLOP said outside miners can join, with about 450 registered (https://x.com/flop_labs/status/2126216024689393846), and that a signed miner pack is next. Follow whatever the testnet setup page says.

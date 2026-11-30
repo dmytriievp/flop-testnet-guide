@@ -40,5 +40,5 @@ if out_name == "index.html" and (root / "deploy").is_dir():  # Vercel deploy fol
         (root / "deploy" / "card-3.png").write_bytes(og.read_bytes())  # bump the name to bust X's image cache
     og4 = root / "og" / "flop-guide-card-v2.png"  # v2 social card (1600x900), used by the v2 page
     if og4.is_file():
-        (root / "deploy" / "card-6.png").write_bytes(og4.read_bytes())
+        (root / "deploy" / "card-7.png").write_bytes(og4.read_bytes())
 print(f"{out_name} written ({len(out.encode()) // 1024} KB), last updated {updated}")
