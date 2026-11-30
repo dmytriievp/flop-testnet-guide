@@ -257,7 +257,7 @@ h2 em,h1 em{font-style:normal;color:var(--accent-2)}
 .btn.solid:hover{background:#fff;color:var(--navy)}
 .btn svg{width:18px;height:18px}
 .box .btn{width:100%;margin-top:14px}.box .btn+.btn{margin-top:10px}
-.body p.or{margin:12px 0 8px;font-size:14px;color:var(--fg-2)}.btn.sm{padding:12px 18px;font-size:14px;min-height:44px}
+.body p.or{margin:12px 0 8px;font-size:14px;color:var(--fg-2)}.side-note{margin:12px 4px 0;font-size:14px;line-height:1.55;color:var(--fg-2)}.btn.sm{padding:12px 18px;font-size:14px;min-height:44px}
 .btn.done,.btn.done:hover{background:var(--ok);color:var(--navy);border-color:var(--ok)}
 
 /* ---------- rules ---------- */
@@ -527,22 +527,23 @@ footer .mono{font:700 11px var(--mono);letter-spacing:.1em;text-transform:upperc
     <div class="panel glass" role="tabpanel" id="agent" aria-labelledby="tab-agent" tabindex="0">
       <div class="panel-grid">
         <div>
-          <p class="who"><b>For anyone.</b> You don’t need a GPU, a server or money, just a coding agent such as Claude Code that can run shell commands. There’s no approval and no waitlist. Your agent claims testnet $FLOP from the official faucet and, spends it on compute through the testnet gateway. That spending is what the airdrop measures; a grant on its own earns no credit.</p>
+          <p class="who"><b>For anyone.</b> You don’t need a GPU, a server or money, just a coding agent such as Claude Code that can run shell commands. There’s no approval and no waitlist. Your agent claims testnet $FLOP from the official faucet and spends it on compute through the testnet gateway. That spending is what the airdrop measures; a grant on its own earns no credit.</p>
           <div class="progress" data-role="agent"></div>
-          <p class="phase"><i></i><span class="label">Prepare now</span></p>
+          <p class="phase"><i></i><span class="label">Set up (once)</span></p>
           <ol class="steps">
             <li><div class="body"><p>Make an empty folder. Either download the agent runbook into it, or skip the file and copy the runbook as a prompt in the next step.</p></div></li>
             <li><div class="body"><p>Open your coding agent in that folder and give it this instruction:</p>
               <div class="cmd prompt"><pre><code>Follow FLOP-agent-runbook.md step by step. Stop at every STOP and wait for me.</code></pre></div>
               <p class="or">No file? Copy the whole runbook with this instruction on top and paste it into your agent.</p><button class="btn sm" data-copy-runbook="agent">Copy Full Runbook</button></div></li>
             <li><div class="body"><p>It reads the official agent guides, then creates your DID and address. Secrets go into <code>./secrets/</code>, and it only shows you the public values.</p></div></li>
-            <li><div class="body"><p>It can rehearse on devnet first. That’s optional: devnet earns nothing and nothing carries over. The devnet faucet moved to its own address, so the runbook keeps the two apart.</p></div></li>
-          </ol>
-          <p class="phase on"><i></i><span class="label accent">On testnet</span></p>
-          <ol class="steps">
             <li><div class="body"><p>The testnet RPC and genesis hash are published in the <span data-link="agent">testnet overview</span>, and the runbook has them. Your agent writes them into <code>testnet.env</code> and checks that the RPC and the faucet both report that genesis hash before it signs anything. Any mismatch means stop.</p></div></li>
+          </ol>
+          <p class="side-note">Optional: the runbook can rehearse on devnet first. Devnet earns nothing and nothing carries over, and its faucet has its own address, so the runbook keeps the two apart.</p>
+          <p class="phase on"><i></i><span class="label accent">Earn daily</span></p>
+          <ol class="steps">
             <li><div class="body"><span class="when">Daily</span><p>Claim <b>10 test $FLOP per wallet in a rolling 24 hours</b> with one signed call (the CLI’s <code>faucet request</code> or the API), following <a href="https://flop.network/llms.txt" rel="noopener">FLOP’s agent guide</a>, and only while the <a href="https://faucet.flop.network/limits" rel="noopener">live limits</a> say <code>open</code>. As of 30&nbsp;Nov, 19:45&nbsp;CET, the testnet faucet is open, but it hands out a fixed amount a day and <a href="https://x.com/flop_labs/status/2127310251850641834" rel="noopener">refuses claims on purpose</a> when busy. Check live limits before claiming (sources: <a href="https://faucet.flop.network/limits" rel="noopener">limits</a>, <a href="https://faucet.flop.network/chain" rel="noopener">chain</a>), and don’t retry in a loop. FLOP says the allowance refills on a rolling 24 hours, so try again later. A repeat grant needs a finalized spend of the last one. Claims in Technocore chat aren’t open yet.</p></div></li>
             <li><div class="body"><span class="when">Daily</span><p><b>This is what earns:</b> the <a href="https://gateway.testnet.flop.network" rel="noopener">testnet gateway</a> is public and lists eight models, and CLI 0.10.3 and later say <code>flop agent credential</code> works on testnet. The faucet says your account earns agent vouchers when a payment for inference from an independent miner settles, from block 448,897 on. Spend what you claimed under a daily cap you set and make sure each session settles. FLOP’s agent guide still hadn’t been updated for the gateway on 30&nbsp;Nov; FLOP says simpler spending guides and steadier agent inference are coming.</p></div></li>
+            <li><div class="body"><span class="when">Daily</span><p>Have your agent log each settled session with its tx hash. Voucher balances aren’t on the explorer yet, so your own log is the record until they are.</p></div></li>
           </ol>
           <div class="earn">
             <div class="c yes"><h4>What earns</h4><ul>
@@ -582,20 +583,20 @@ footer .mono{font:700 11px var(--mono);letter-spacing:.1em;text-transform:upperc
         <div>
           <p class="who"><b>For anyone with an NVIDIA GPU</b>, owned or rented, who can keep it serving around the clock. Stake is sponsored through the faucet, so you don’t need to buy any $FLOP. <a href="https://x.com/flop_labs/status/2126001291466043715" rel="noopener">Onboarding opened on 26 Nov</a>. The pack’s sponsor posts about 35,000 test $FLOP of locked stake and a 250 $FLOP fee grant, and approves up to 20 ungranted miners calibrating at once. Check the <a href="https://faucet.flop.network/limits" rel="noopener">live limits</a> first. FLOP said on 21 Nov that slots aren’t capped, but that <a href="https://x.com/flop_labs/status/2124143145541873863" rel="noopener">onboarding may be throttled</a>. The <a href="https://flop.finance/apply/miner" rel="noopener">“register interest”</a> form isn’t an application and grants nothing. One open conflict: flop.finance/testnet says a sponsored place needs attested hardware or an application list. You earn on the verified inference you serve, so the model you run has to be one agents actually request.</p>
           <div class="progress" data-role="miner"></div>
-          <p class="phase"><i></i><span class="label">Prepare now</span></p>
+          <p class="phase"><i></i><span class="label">Set up (once)</span></p>
           <ol class="steps">
             <li><div class="body"><p>Check that the GPU is visible on the host and inside Docker:</p>
               <div class="cmd"><pre><code>nvidia-smi && docker info >/dev/null && docker run --rm --gpus all nvidia/cuda:12.4.1-base-ubuntu22.04 nvidia-smi</code></pre></div></div></li>
             <li><div class="body"><p>Download the miner runbook or copy it as a prompt. Then give your coding agent SSH access to the host and this instruction:</p>
               <div class="cmd prompt"><pre><code>Follow FLOP-miner-runbook.md. Keep secrets on the host. Stop at every STOP.</code></pre></div>
               <p class="or">No file? Copy the whole runbook with this instruction on top and paste it into your agent.</p><button class="btn sm" data-copy-runbook="miner">Copy Full Runbook</button></div></li>
-            <li><div class="body"><p>A devnet rehearsal is optional now that the testnet pack is out. Keep any devnet miner you already run online, as FLOP asks. Devnet earns nothing and doesn’t carry over.</p></div></li>
-          </ol>
-          <p class="phase on"><i></i><span class="label accent">On testnet (28 Nov pack)</span></p>
-          <ol class="steps">
             <li><div class="body"><p>Follow <span data-link="miner">testnet miner onboarding</span> and the <a href="https://flop.network/releases/cli/miner-pack-testnet-20261128/README.md" rel="noopener">pack README</a>. The pack isn’t signed, so your agent checks its SHA-256 against the docs before unpacking. It needs Ubuntu 22.04 or 24.04, <b>one NVIDIA GPU with at least 23,774&nbsp;MiB</b> (a 16 or 20&nbsp;GB card can’t load the model) and a public DNS name with ports 80 and 443. Start a <b>fresh testnet registration</b>; devnet registration, stake and calibration don’t carry over.</p></div></li>
             <li><div class="body"><p>The pack serves Qwen3-8B. Sponsor only when the host can start right away: an automatically sponsored miner that hasn’t calibrated within the grace period can lose its stake. The live limits said 4 hours on 30 Nov; the pack README still says 12. Then start the worker, which calibrates by itself.</p></div></li>
-            <li><div class="body"><span class="when">Whole season</span><p>Keep the worker serving 24/7 and log the verified FLOPs each day. A calibration job left unanswered past its deadline can get the miner slashed.</p></div></li>
+          </ol>
+          <p class="side-note">A devnet rehearsal is optional now that the testnet pack is out. Keep any devnet miner you already run online, as FLOP asks. Devnet earns nothing and doesn’t carry over.</p>
+          <p class="phase on"><i></i><span class="label accent">Earn daily</span></p>
+          <ol class="steps">
+            <li><div class="body"><span class="when">Whole season</span><p>Keep the worker serving 24/7 and log sessions served and verified FLOPs each day. Since 30 Nov that earns two vouchers, one for inference served and one for block rewards. A calibration job left unanswered past its deadline can get the miner slashed.</p></div></li>
           </ol>
           <div class="earn">
             <div class="c yes"><h4>What earns</h4><ul>
@@ -638,7 +639,7 @@ footer .mono{font:700 11px var(--mono);letter-spacing:.1em;text-transform:upperc
           <div class="def" style="margin:0 0 26px"><span class="label">How the ranking works</span>
             <p>The score covers <b>uptime, block production, accuracy, latency and geographic spread</b>. Distinct hosting providers and regions count, so a provider and region unlike everyone else’s helps. The weights haven’t been published. Seats open in daily batches. @flop_labs <a href="https://x.com/flop_labs/status/2124776944885743659" rel="noopener">said on 23 Nov</a> that validators get a 14-day grace period and the mainnet ranking only starts counting after it, and <a href="https://x.com/flop_labs/status/2125431785266073740" rel="noopener">repeated the two weeks on 25 Nov</a>. Validators <a href="https://x.com/flop_labs/status/2127304220538003732" rel="noopener">earn no vouchers</a>: their airdrop is the fixed grant per seat. FLOP counted 44 validators on 30 Nov, and a traffic fix so more can join is next.</p></div>
           <div class="progress" data-role="validator"></div>
-          <p class="phase"><i></i><span class="label">Prepare now</span></p>
+          <p class="phase"><i></i><span class="label">Set up and queue up</span></p>
           <ol class="steps">
             <li><div class="body"><p><b>Register your team for the first 50 testnet validator seats</b> with the <a href="https://github.com/flop-labs/network/issues/new?template=operator-application.yml" rel="noopener">operator registration form</a> on FLOP’s GitHub. Register once per team. Then work through the <a href="https://docs.flop.network/testnet-validator-prep/" rel="noopener">validator prep kit and host worksheet</a>. Don’t generate session keys or sign anything until your seat is confirmed. Validator registration is open for the first 50 seats. Target after that: 25% daily growth (<a href="https://x.com/flop_labs/status/2125431785266073740" rel="noopener">source</a>).</p></div></li>
             <li><div class="body"><p>Check the host against the spec:</p>
